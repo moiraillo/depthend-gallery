@@ -22,15 +22,17 @@
 ├── faq.html         - 자주 묻는 질문 25문항 (전체 FAQPage)
 ├── about.html       - 갤러리 실적 ("숫자로 보는 뎁센드")
 ├── scripts/
-│   ├── archive-data.json - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개)
-│   └── build-archive.py  - archive-data.json → archive/{No}.html 183개 생성하는 빌드 스크립트 (재실행 가능)
+│   ├── archive-data.json   - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개)
+│   ├── archive_photos.json - 전시별 사진 경로·대체 텍스트 (No를 키로, photos[].src/alt — src는 /images/archive/{No}/{n}.jpg 루트 상대경로)
+│   └── build-archive.py    - archive-data.json + archive_photos.json → archive/{No}.html 183개 생성하는 빌드 스크립트 (재실행 가능)
 ├── sitemap.xml       - SEO 사이트맵 (189개 URL: 루트 6개 + 아카이브 상세 183개)
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
 ├── vercel.json        - Vercel 배포 설정 (redirects + rewrites, routes 금지)
 └── images/            - 실제 이미지 파일 (모든 페이지에서 <img src="images/...">로 직접 참조됨)
+    └── archive/{No}/{n}.jpg - 전시 아카이브 사진 973장 (No당 최대 8장, 긴 변 1000px, 인스타그램 내보내기에서 선별)
 ```
 
-**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc)한 뒤 `python3 scripts/build-archive.py` 실행 → `archive/{No}.html` 재생성. `archive.html` 목록 페이지와 `sitemap.xml`은 현재 수동 갱신(183건 일괄 생성 시점 기준) — 항목을 추가할 때는 두 파일에도 직접 반영할 것.
+**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가한다. 이후 `python3 scripts/build-archive.py` 실행 → `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리). `archive.html` 목록 페이지와 `sitemap.xml`은 현재 수동 갱신(183건 일괄 생성 시점 기준) — 항목을 추가할 때는 두 파일에도 직접 반영할 것.
 
 **이미지 처리 방식**: `images/` 폴더의 실제 파일을 `<img src="images/image_XX.ext">`로 참조 (2026-12-19부터 — 이전엔 Base64로 HTML에 직접 임베드했으나 페이지 용량이 과도하게 커지는 문제(index.html 1.9MB 등)로 분리함). 새 이미지 추가 시 `images/`에 파일로 저장 후 상대 경로로 참조할 것 — Base64 재임베드 금지.
 
@@ -90,11 +92,11 @@
 - 인스타그램 embed.js 더 이상 사용 안 함 (상세 페이지에서만 사용)
 
 ### archive/{No}.html - 전시 상세 페이지 (183개)
-- `scripts/build-archive.py`로 생성 (소스: `scripts/archive-data.json`)
+- `scripts/build-archive.py`로 생성 (소스: `scripts/archive-data.json` + `scripts/archive_photos.json`)
 - 제목: `No.{No} {전시명} | {기간} | 성수 뎁센드 갤러리 {관}`, H1 = 전시명
-- 정보표(기간/장소/작가·단체/유형) + 소개 + 인스타그램 임베드 1개 + 원문 링크 + 해당 관 대관 안내 링크
+- 정보표(기간/장소/작가·단체/유형) + 대표 사진(1번, `.detail-img` 코너 장식) + 소개 + 사진 갤러리(2번 이후, 3열 그리드) + 인스타그램 임베드 1개 + 원문 링크 + 해당 관 대관 안내 링크
 - ExhibitionEvent JSON-LD (날짜는 자료에서 확인 가능한 정밀도까지만 파싱 — 불확실한 날짜를 지어내지 않음)
-- 사진 없음(1차), 운영자가 인스타그램 사진 파일 전달 시 추가 예정
+- 사진: 973장 반영 완료(No당 최대 8장, No.133은 릴스뿐이라 사진 없음 — 텍스트+인스타 링크만). 대표 사진(1번)이 og:image/twitter:image로도 쓰임, 사진 없는 항목은 공통 og:image로 폴백. 모든 `<img>`에 width/height 지정, 대표 사진 제외 `loading="lazy"`
 - nav 로고 이미지는 `/images/...` 루트 상대경로 사용 (한 단계 하위 디렉터리라 `images/...`로 쓰면 깨짐)
 
 ### faq.html - 자주 묻는 질문
@@ -185,11 +187,13 @@
 ## TODO
 - 네이버 블로그 개설 여부 미결정 (개설 시 blog-rank에 블로그 ID 등록해서 추적)
 - Google/Naver 색인 완료까지 2~4주 소요 예정 (아카이브 183개 페이지 추가분도 재색인 필요)
-- **[데이터 대기] 아카이브 상세 페이지 사진** — 운영자가 인스타그램 사진 파일을 전달하면 `archive/{No}.html`에 추가 (archive-data.json/build-archive.py 구조 확장 필요)
 - **[데이터 대기] Review/AggregateRating 구조화 데이터** — 실제 리뷰가 쌓이기 전까지는 추가 불가 (가짜 평점 금지). 네이버 플레이스/구글에 리뷰 축적되면 추가
 - 외부 마켓플레이스(스페이스클라우드 등) 등록 검토 — 경쟁사(레온갤러리) 대비 교차 노출 채널 부재
 - llms.txt 도입 검토 (AI 크롤러 대상 robots.txt 격 신생 표준)
 - 용도별 페이지(예: "졸업전시·단체전 대관") 신설 검토 — 아카이브가 쌓였으니 운영자가 다음 단계로 요청할 예정
+
+## 완료된 작업 (2026-12-20)
+- 아카이브 상세 페이지 사진 973장 반영 — 운영자가 로컬 세션에서 인스타그램 내보내기 사진을 전시별(최대 8장)로 정리해 `content/site-upgrade` 브랜치에 업로드, 긴 변 1000px/JPEG로 웹 최적화된 상태로 전달받음. `images/archive/{No}/{n}.jpg` + `scripts/archive_photos.json`으로 영구 반영하고 `build-archive.py`에 대표 이미지(og:image 겸용)·3열 갤러리 그리드·width/height·loading="lazy" 로직 추가, 183개 페이지 재생성. No.133(릴스만 있는 공연)은 명세대로 사진 없이 텍스트+인스타 링크만 유지
 
 ## 완료된 작업 (2026-12-19)
 - SEO/GEO 감사 후 개선 작업 1단계: Base64 인라인 이미지 → `images/` 폴더 실제 파일 참조로 전환 (index.html 1.9MB→32KB 등 전체 페이지 대폭 경량화, Core Web Vitals/크롤러 접근성 개선)
