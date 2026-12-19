@@ -14,15 +14,23 @@
 ```
 /
 ├── index.html       - 메인 페이지
-├── hall1.html       - 뎁센드 1관 상세
-├── hall2.html       - 뎁센드 2관 상세
+├── hall1.html       - 뎁센드 1관 상세 (대관 안내 전면 확장관)
+├── hall2.html       - 뎁센드 2관 상세 (대관 안내 전면 확장관)
 ├── location.html    - 오시는 길
-├── archive.html     - 인스타그램 아카이브
-├── sitemap.xml       - SEO 사이트맵
+├── archive.html     - 전시 아카이브 목록 (183건 텍스트 목록 + 관/유형/연도 필터)
+├── archive/{No}.html - 전시 상세 페이지 183개 (scripts/build-archive.py로 생성)
+├── faq.html         - 자주 묻는 질문 25문항 (전체 FAQPage)
+├── about.html       - 갤러리 실적 ("숫자로 보는 뎁센드")
+├── scripts/
+│   ├── archive-data.json - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개)
+│   └── build-archive.py  - archive-data.json → archive/{No}.html 183개 생성하는 빌드 스크립트 (재실행 가능)
+├── sitemap.xml       - SEO 사이트맵 (189개 URL: 루트 6개 + 아카이브 상세 183개)
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
-├── vercel.json        - Vercel 배포 설정 (rewrites만 사용)
+├── vercel.json        - Vercel 배포 설정 (redirects + rewrites, routes 금지)
 └── images/            - 실제 이미지 파일 (모든 페이지에서 <img src="images/...">로 직접 참조됨)
 ```
+
+**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc)한 뒤 `python3 scripts/build-archive.py` 실행 → `archive/{No}.html` 재생성. `archive.html` 목록 페이지와 `sitemap.xml`은 현재 수동 갱신(183건 일괄 생성 시점 기준) — 항목을 추가할 때는 두 파일에도 직접 반영할 것.
 
 **이미지 처리 방식**: `images/` 폴더의 실제 파일을 `<img src="images/image_XX.ext">`로 참조 (2026-12-19부터 — 이전엔 Base64로 HTML에 직접 임베드했으나 페이지 용량이 과도하게 커지는 문제(index.html 1.9MB 등)로 분리함). 새 이미지 추가 시 `images/`에 파일로 저장 후 상대 경로로 참조할 것 — Base64 재임베드 금지.
 
@@ -31,15 +39,22 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {"source": "/:path*", "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
+     "destination": "https://www.depthend-gallery.com/:path*", "permanent": true}
+  ],
   "rewrites": [
     {"source": "/hall1", "destination": "/hall1.html"},
     {"source": "/hall2", "destination": "/hall2.html"},
     {"source": "/location", "destination": "/location.html"},
-    {"source": "/archive", "destination": "/archive.html"}
+    {"source": "/archive", "destination": "/archive.html"},
+    {"source": "/faq", "destination": "/faq.html"},
+    {"source": "/archive/:no", "destination": "/archive/:no.html"},
+    {"source": "/about", "destination": "/about.html"}
   ]
 }
 ```
-⚠️ **routes와 cleanUrls를 함께 쓰면 충돌**한다. 반드시 `rewrites`만 사용할 것.
+⚠️ **routes(레거시)와 cleanUrls를 함께 쓰면 충돌**한다. `redirects`/`rewrites`는 `cleanUrls`와 공존 가능하므로 반드시 이 세 가지만 사용할 것(`routes` 금지).
 
 ## 페이지별 상세
 
@@ -48,25 +63,47 @@
 - 1관/2관 카드 + 자세히 보기 버튼 (`href="/hall1"`, `/hall2"` — 절대 경로, 앵커(`#`) 아님)
 - 인스타그램 섹션
 - JS: main slider(`sliderTrack`) + reveal observer
+- FAQPage JSON-LD 없음(전체 FAQ는 `/faq`에만 — 중복 방지)
 
 ### hall1.html - 뎁센드 1관
-- 슬라이더 (`h1Track`)
-- 요금표, 대관 절차, 편의시설
+- 슬라이더 (`h1Track`), 7장 (7번째 슬라이드는 도면 이미지 `images/depthend1_floorplan.png`)
+- 섹션 순서: INTRO → CHECK POINT → 도면 → 대관 비용 → 이용 시간 → 대관 절차(6단계) → 발급 서류 → 시설 → 이용 안내 → FAQ(1관 관련 13문항)
+- Room 1·2·3 세 공간 구성 (바닥 재질 설명/"연결 공간"/"무인 운영" 표현 사용 금지)
 - JS: **h1 슬라이더만 포함** (`sliderTrack` 참조 없음 — index용 JS와 절대 공유 금지)
 - `<style>`에 `.reveal { opacity: 1; transform: none; }` 오버라이드 포함 (스크롤 트리거 없이 즉시 표시)
+- FAQPage JSON-LD = 화면에 보이는 FAQ 섹션과 100% 동일한 13문항만 (전체 25문항 아님)
 
 ### hall2.html - 뎁센드 2관
-- 슬라이더 (`h2Track`)
-- 요금표, 대관 절차
+- 슬라이더 (`h2Track`), 13장 (5번째 슬라이드는 도면 이미지 `images/depthend2_floorplan.png`)
+- hall1.html과 동일한 섹션 순서, FAQ는 2관 관련 14문항
 - JS: **h2 슬라이더만 포함** (`sliderTrack` 참조 없음)
 - 동일하게 `.reveal` 오버라이드 포함
 
 ### location.html - 오시는 길
 - 1관/2관 주소 + 네이버 지도 링크, 지하철 정보
 - JS: common only
+- FAQPage JSON-LD 없음
 
-### archive.html - 아카이브
-- 인스타그램 포스트 blockquote 임베드 (instagram embed.js 포함)
+### archive.html - 전시 아카이브 목록
+- 183건 전체를 최신순 텍스트 목록으로 표시 (관/유형/연도 클라이언트 사이드 필터, 크롤러는 필터 없이 전체 텍스트 읽음)
+- 각 행 → `/archive/{No}` 상세 페이지로 링크
+- 인스타그램 embed.js 더 이상 사용 안 함 (상세 페이지에서만 사용)
+
+### archive/{No}.html - 전시 상세 페이지 (183개)
+- `scripts/build-archive.py`로 생성 (소스: `scripts/archive-data.json`)
+- 제목: `No.{No} {전시명} | {기간} | 성수 뎁센드 갤러리 {관}`, H1 = 전시명
+- 정보표(기간/장소/작가·단체/유형) + 소개 + 인스타그램 임베드 1개 + 원문 링크 + 해당 관 대관 안내 링크
+- ExhibitionEvent JSON-LD (날짜는 자료에서 확인 가능한 정밀도까지만 파싱 — 불확실한 날짜를 지어내지 않음)
+- 사진 없음(1차), 운영자가 인스타그램 사진 파일 전달 시 추가 예정
+- nav 로고 이미지는 `/images/...` 루트 상대경로 사용 (한 단계 하위 디렉터리라 `images/...`로 쓰면 깨짐)
+
+### faq.html - 자주 묻는 질문
+- 25문항 전체를 화면에 노출(예약·결제/서류/이용 시간·운영/공간·설치/위치·주차/홍보·용도 6개 섹션) + 동일한 FAQPage JSON-LD
+- hall1/hall2의 FAQ 서브셋과 반드시 원문 일치 (문구 변경 시 양쪽 다 수정)
+
+### about.html - 갤러리 실적
+- "숫자로 보는 뎁센드": 누적 전시·행사 183건, 연도별/관별/유형별 통계, 함께한 학교·단체, 작가 지원 프로그램
+- 통계 수치는 `scripts/archive-data.json` 집계와 반드시 일치해야 함 (전시 추가 시 재계산)
 
 ## 대관료 (최신: 2026-09-20 기준)
 
@@ -89,15 +126,18 @@
 | 2일 | 25만원 / 1일 |
 | 1일 | 30만원 / 1일 |
 
-⚠️ **가격은 다음 5개 파일에 흩어져 있으므로 변경 시 전부 함께 수정할 것**:
+대관 절차: 상담·현장 답사 → 계약서 작성 → **보증금과 대관료 납부**(납부 선착순으로 일정 확정) → 입실 전날 비밀번호 안내 → 셀프 설치·운영·철수. 첫날 오전 8시 입실, 마지막날 오후 8시까지.
+
+⚠️ **가격은 다음 곳에 흩어져 있으므로 변경 시 전부 함께 수정할 것**:
 - `hall1.html` / `hall2.html`의 `.pricing-table` 본문
-- `index.html`, `hall1.html`, `hall2.html`, `location.html`, `archive.html` 5개 파일 공통 FAQ JSON-LD (`"갤러리 대관료는 얼마인가요?"` 답변 문구)
+- `faq.html`의 "대관료는 얼마인가요?" 문항 (화면 + JSON-LD) — hall1.html/hall2.html에도 동일 문항이 FAQ 서브셋으로 포함되어 있으면 함께 수정
 - `hall2.html`의 `<meta name="description">` (2관 가격 언급)
 
 ## SEO 설정
 - 타겟 키워드: 갤러리 대관, 갤러리 대여, 서울 갤러리 대관, 졸업전시 대관
-- 각 페이지: 고유 title/description/canonical, Open Graph, JSON-LD(LocalBusiness, FAQPage, WebSite)
-- Google Search Console / Naver Search Advisor 등록 완료, sitemap.xml 제출 완료
+- 각 페이지: 고유 title/description/canonical, Open Graph(og:image 포함), JSON-LD(LocalBusiness + WebSite 공통, FAQPage는 `/faq`·`hall1`·`hall2`에만)
+- **FAQPage 중복 금지**: 화면에 보이는 FAQ가 없는 페이지(index/location/archive/about)에는 FAQPage JSON-LD를 넣지 않는다. 화면 텍스트와 JSON-LD 텍스트는 항상 100% 일치해야 함
+- Google Search Console / Naver Search Advisor 등록 완료, sitemap.xml 제출 완료 (189개 URL)
 
 ## 디자인 스펙
 - 폰트: Noto Sans KR (300/400/500/700)
@@ -105,7 +145,7 @@
 - 이미지 비율: 4:3 (PC/모바일 동일)
 - 로고: 헤더에만 (푸터 로고 없음)
 - 모바일: 로고 상단 + 메뉴 하단 배치, vertical divider 비표시
-- 네비게이션: 뎁센드 1관 / 뎁센드 2관 / 오시는 길 / 아카이브
+- 네비게이션: 갤러리 소개 / 뎁센드 갤러리 1관 / 뎁센드 갤러리 2관 / 오시는 길 / 전시 아카이브 / FAQ / 갤러리 실적 (7개, 전 페이지 공통 — 새 페이지 추가 시 전부 갱신)
 
 ## 슬라이더 CSS 핵심 규칙
 ```css
@@ -121,8 +161,12 @@
 ## 작업 시 반드시 지킬 것
 1. **슬라이더 JS 절대 공유 금지** — index의 main slider JS를 hall 페이지에 넣으면 `sliderTrack` 미존재로 전체 JS 크래시
 2. **서브 페이지 `.reveal` 오버라이드 필수** — 없으면 흰 화면 버그 재발
-3. **vercel.json은 `rewrites`만 사용** — `routes`와 `cleanUrls` 동시 사용 금지
-4. **가격/연락처 등 반복 정보 수정 시 5개 파일 전부 확인** (위 "대관료" 섹션 참고)
+3. **vercel.json은 `routes` 금지** — `redirects`/`rewrites`/`cleanUrls`만 사용
+4. **가격/연락처 등 반복 정보 수정 시 관련 파일 전부 확인** (위 "대관료" 섹션 참고)
+5. **FAQ 문구 수정 시 화면 텍스트와 JSON-LD를 항상 같이 수정** — `faq.html`(전체 25문항)과 `hall1.html`/`hall2.html`(서브셋)에 같은 문항이 있으면 전부 동일하게
+6. **아카이브 추가/수정은 `scripts/archive-data.json` → `python3 scripts/build-archive.py` 순서로** — `archive/{No}.html`을 직접 손으로 고치지 말 것(다음 빌드 때 덮어써짐). 추가 시 `archive.html` 목록, `sitemap.xml`, `about.html` 통계도 함께 갱신
+7. **archive/ 하위 페이지의 로고 등 공유 이미지는 `/images/...` 루트 상대경로 사용** — 다른 최상위 페이지의 `images/...` 상대경로를 그대로 복사하면 깨짐
+8. **문안 임의 변경 금지** — hall1/hall2/FAQ 문구는 운영자가 확정한 내용(`docs/site-upgrade/` 기반, 현재는 삭제됨)이므로 바닥 재질 설명, "연결 공간", "무인 운영" 등 금지 표현을 다시 쓰지 말고, 사실 확인 없이 새 정책(환불 규정, 할인 등)을 지어내지 말 것
 
 ## 알려진 이력 (요약)
 - 서브 페이지 흰 화면 → `.reveal` opacity 오버라이드로 해결
@@ -140,12 +184,12 @@
 
 ## TODO
 - 네이버 블로그 개설 여부 미결정 (개설 시 blog-rank에 블로그 ID 등록해서 추적)
-- Google/Naver 색인 완료까지 2~4주 소요 예정
-- **[보류] archive.html 인스타그램 임베드 텍스트화** — 36개 전시 기록이 instagram blockquote뿐이라 크롤러/AI가 읽을 텍스트(전시명/날짜/설명)가 없음. 전시별 정보를 받아서 정적 캡션 추가 또는 인스타그램 링크 목록으로 전환 필요. 사용자가 나중에 다시 요청 예정
+- Google/Naver 색인 완료까지 2~4주 소요 예정 (아카이브 183개 페이지 추가분도 재색인 필요)
+- **[데이터 대기] 아카이브 상세 페이지 사진** — 운영자가 인스타그램 사진 파일을 전달하면 `archive/{No}.html`에 추가 (archive-data.json/build-archive.py 구조 확장 필요)
 - **[데이터 대기] Review/AggregateRating 구조화 데이터** — 실제 리뷰가 쌓이기 전까지는 추가 불가 (가짜 평점 금지). 네이버 플레이스/구글에 리뷰 축적되면 추가
 - 외부 마켓플레이스(스페이스클라우드 등) 등록 검토 — 경쟁사(레온갤러리) 대비 교차 노출 채널 부재
 - llms.txt 도입 검토 (AI 크롤러 대상 robots.txt 격 신생 표준)
-- 블로그/콘텐츠 허브 신설 검토 (롱테일 키워드 커버리지 확대)
+- 용도별 페이지(예: "졸업전시·단체전 대관") 신설 검토 — 아카이브가 쌓였으니 운영자가 다음 단계로 요청할 예정
 
 ## 완료된 작업 (2026-12-19)
 - SEO/GEO 감사 후 개선 작업 1단계: Base64 인라인 이미지 → `images/` 폴더 실제 파일 참조로 전환 (index.html 1.9MB→32KB 등 전체 페이지 대폭 경량화, Core Web Vitals/크롤러 접근성 개선)
@@ -156,5 +200,12 @@
 - `depthend-gallery.vercel.app` → `www.depthend-gallery.com` 301 리다이렉트 적용 (vercel.json, 기존 유입/인용 신호 보존)
 - og:image/twitter:image 전 페이지 추가 (SNS·AI 검색 이미지 카드 노출)
 - alt 텍스트 전면 개선 (중복 제거, 키워드 포함), sitemap lastmod 추가, target="_blank" rel="noopener noreferrer" 추가
-- FAQPage 구조화 데이터 4→7개 확장 (대관 절차/장비 대여/전시 외 용도)
+- FAQPage 구조화 데이터 4→7개 확장 (대관 절차/장비 대여/전시 외 용도) → 이후 아래 site-upgrade 작업으로 25문항 체계로 재구성됨
 - LocalBusiness sameAs에 네이버 플레이스(1관/2관) 링크 추가
+- **site-upgrade 콘텐츠 반영** (운영자 확정 문안, `content/site-upgrade` 브랜치 자료 기반):
+  - 도보시간 7분/11평 통일, og 페이지별 차별화, H1 정리(페이지당 1개)
+  - hall1/hall2 페이지 전면 확장 (INTRO/CHECK POINT/도면/이용시간/대관절차/발급서류/시설/이용안내), 새 도면 이미지 적용, Room1·2·3 표기 통일
+  - `/faq.html` 신설 — 25문항 전체 + FAQPage JSON-LD, hall1/hall2는 관련 서브셋만 화면+JSON-LD 노출, index/location/archive는 FAQPage 제거(중복 해소)
+  - 전시 아카이브 183건을 `/archive/{No}` 개별 페이지로 전환 (`scripts/archive-data.json` + `scripts/build-archive.py`), `archive.html` 목록은 텍스트 목록+필터로 개편
+  - `/about.html` 신설 — 누적 전시 183건 통계(연도/관/유형별), 함께한 학교·단체, 작가 지원 프로그램
+  - 네비게이션에 FAQ·갤러리 실적 추가 (총 7개 링크)
