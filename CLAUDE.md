@@ -142,6 +142,10 @@
 - 네이버 블로그 개설 여부 미결정 (개설 시 blog-rank에 블로그 ID 등록해서 추적)
 - Google/Naver 색인 완료까지 2~4주 소요 예정
 - **[보류] archive.html 인스타그램 임베드 텍스트화** — 36개 전시 기록이 instagram blockquote뿐이라 크롤러/AI가 읽을 텍스트(전시명/날짜/설명)가 없음. 전시별 정보를 받아서 정적 캡션 추가 또는 인스타그램 링크 목록으로 전환 필요. 사용자가 나중에 다시 요청 예정
+- **[데이터 대기] Review/AggregateRating 구조화 데이터** — 실제 리뷰가 쌓이기 전까지는 추가 불가 (가짜 평점 금지). 네이버 플레이스/구글에 리뷰 축적되면 추가
+- 외부 마켓플레이스(스페이스클라우드 등) 등록 검토 — 경쟁사(레온갤러리) 대비 교차 노출 채널 부재
+- llms.txt 도입 검토 (AI 크롤러 대상 robots.txt 격 신생 표준)
+- 블로그/콘텐츠 허브 신설 검토 (롱테일 키워드 커버리지 확대)
 
 ## 완료된 작업 (2026-12-19)
 - SEO/GEO 감사 후 개선 작업 1단계: Base64 인라인 이미지 → `images/` 폴더 실제 파일 참조로 전환 (index.html 1.9MB→32KB 등 전체 페이지 대폭 경량화, Core Web Vitals/크롤러 접근성 개선)
@@ -149,3 +153,8 @@
 - Google Search Console 도메인 속성 등록 + 소유권 확인(DNS TXT) 완료
 - Naver Search Advisor 사이트 등록 + 소유권 확인(HTML 태그) + sitemap.xml 제출 완료
 - 네이버 웹페이지 수집 요청: index/hall1/hall2/location/archive 5개 URL 전부 제출
+- `depthend-gallery.vercel.app` → `www.depthend-gallery.com` 301 리다이렉트 적용 (vercel.json, 기존 유입/인용 신호 보존)
+- og:image/twitter:image 전 페이지 추가 (SNS·AI 검색 이미지 카드 노출)
+- alt 텍스트 전면 개선 (중복 제거, 키워드 포함), sitemap lastmod 추가, target="_blank" rel="noopener noreferrer" 추가
+- FAQPage 구조화 데이터 4→7개 확장 (대관 절차/장비 대여/전시 외 용도)
+- LocalBusiness sameAs에 네이버 플레이스(1관/2관) 링크 추가
