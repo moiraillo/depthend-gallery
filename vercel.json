@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
+      "destination": "https://www.depthend-gallery.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/hall1",
