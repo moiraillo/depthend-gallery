@@ -1,7 +1,7 @@
 # 뎁센드 갤러리 웹사이트 (Depthend Gallery)
 
 ## 기본 정보
-- **라이브 URL**: https://depthend-gallery.vercel.app
+- **라이브 URL**: https://www.depthend-gallery.com (커스텀 도메인, 2026-12-19 구매·연결 완료. apex `depthend-gallery.com`은 www로 리다이렉트. 기존 `depthend-gallery.vercel.app`도 계속 작동하나 정식 주소는 커스텀 도메인)
 - **GitHub**: moiraillo/depthend-gallery
 - **운영자**: 김민수 / moiraillo@gmail.com
 - **위치**: 서울 성수동
@@ -131,6 +131,7 @@
 - robots.txt 네이버 미인식 → `User-agent: Yeti` 블록 추가로 해결
 - "자세히 보기" 링크 미작동 → 앵커(`#hall1`) → 절대 경로(`/hall1`)로 수정
 - 2026-09-20: 2관 대관료 인하 (18/22/26 → 16/19/22/25만원, 1일은 30만원 유지)
+- 2026-12-19: 커스텀 도메인 `depthend-gallery.com` 구매(Vercel 레지스트라, $11.90/년, 자동갱신 ON) + 프로젝트 연결 완료. 전 페이지 canonical/OG/JSON-LD, sitemap.xml, robots.txt를 `depthend-gallery.vercel.app` → `www.depthend-gallery.com`으로 전면 교체
 
 ## 관련 프로젝트 / 네이버 SEO 메모 (2026-11-02)
 - **blog-rank** (moiraillo/blog-rank, https://blog-rank-five.vercel.app/): 키워드별 네이버 UGC 영역(urB_coR, 없으면 urB_boR) 순위와 그 안의 내 블로그 순위 확인 툴. 이 저장소와 섞지 않기 위해 별도 저장소로 분리함 — 툴 관련 작업은 그쪽에서
@@ -139,5 +140,5 @@
 
 ## TODO
 - 네이버 블로그 개설 여부 미결정 (개설 시 blog-rank에 블로그 ID 등록해서 추적)
-- 도메인 구매 여부 미결정 (현재 vercel.app 서브도메인 사용, SEO엔 영향 없음)
+- Google Search Console / Naver Search Advisor에 새 도메인(`www.depthend-gallery.com`) 재등록 + sitemap.xml 재제출 필요 (기존 vercel.app 등록은 그대로 둬도 무방하나 새 도메인 기준으로 별도 등록 필요)
 - Google/Naver 색인 완료까지 2~4주 소요 예정

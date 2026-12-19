@@ -4,4 +4,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://depthend-gallery.vercel.app/sitemap.xml
+Sitemap: https://www.depthend-gallery.com/sitemap.xml
