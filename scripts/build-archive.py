@@ -11,12 +11,28 @@ any time archive-data.json changes.
 
 Usage: python3 scripts/build-archive.py
 """
-import json, os, re, sys, html
+import json, os, re, sys, html, subprocess, functools
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 with open(os.path.join(REPO, "scripts", "archive-data.json"), encoding="utf-8") as f:
     ENTRIES = json.load(f)
+
+# Exhibition photos (src/alt per photo, keyed by No as a string). Source:
+# 973 web-optimized JPEGs (long edge 1000px) in images/archive/{No}/{n}.jpg,
+# picked from the operator's Instagram exports by a separate local session.
+with open(os.path.join(REPO, "scripts", "archive_photos.json"), encoding="utf-8") as f:
+    PHOTOS = json.load(f)
+
+
+@functools.lru_cache(maxsize=None)
+def image_dims(rel_src):
+    path = os.path.join(REPO, rel_src.lstrip("/"))
+    out = subprocess.run(
+        ["identify", "-format", "%w %h", path], capture_output=True, text=True, check=True
+    ).stdout
+    w, h = out.split()
+    return int(w), int(h)
 
 HALL_INFO = {
     "1관": {"href": "/hall1", "label": "뎁센드 갤러리 1관", "address": "서울시 성동구 뚝섬로 9길 11-1"},
@@ -65,6 +81,39 @@ def parse_period(period):
     return (year, year)
 
 
+def build_photos(no, fallback_alt):
+    """Return (feature_html, grid_html, og_image_url, og_image_alt) for an entry's photos.
+    No.133 (reel-only) and any other entry with no photos yields empty HTML and the
+    site-wide fallback og:image, per the work order."""
+    photos = PHOTOS.get(str(no), {}).get("photos", [])
+    if not photos:
+        return "", "", "https://www.depthend-gallery.com/images/image_02.png", fallback_alt
+
+    feature = photos[0]
+    fw, fh = image_dims(feature["src"])
+    feature_html = (
+        f'    <div class="detail-img archive-feature-img">'
+        f'<img src="{feature["src"]}" alt="{html.escape(feature["alt"], quote=True)}" '
+        f'width="{fw}" height="{fh}" loading="eager"></div>\n'
+    )
+
+    rest = photos[1:]
+    if rest:
+        tiles = []
+        for p in rest:
+            w, h = image_dims(p["src"])
+            tiles.append(
+                f'      <div><img src="{p["src"]}" alt="{html.escape(p["alt"], quote=True)}" '
+                f'width="{w}" height="{h}" loading="lazy"></div>'
+            )
+        grid_html = '    <div class="archive-photo-grid">\n' + "\n".join(tiles) + "\n    </div>\n"
+    else:
+        grid_html = ""
+
+    og_image_url = f"https://www.depthend-gallery.com{feature['src']}"
+    return feature_html, grid_html, og_image_url, feature["alt"]
+
+
 def insta_url(code):
     if code.startswith("reel/"):
         return f"https://www.instagram.com/{code}/"
@@ -99,7 +148,8 @@ footer_end = base.index("</body>")
 FOOTER_SCRIPT_BLOCK = base[footer_start:footer_end]
 
 
-def page_template(title, description, canonical_path, og_image_alt, jsonld, h1, body_html):
+def page_template(title, description, canonical_path, og_image_alt, jsonld, h1, body_html,
+                   og_image="https://www.depthend-gallery.com/images/image_02.png"):
     og_url = f"https://www.depthend-gallery.com{canonical_path}"
     return f'''<!DOCTYPE html>
 <html lang="ko">
@@ -118,7 +168,7 @@ def page_template(title, description, canonical_path, og_image_alt, jsonld, h1, 
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://www.depthend-gallery.com/images/image_02.png">
+<meta property="og:image" content="{og_image}">
 <meta property="og:image:alt" content="{og_image_alt}">
 <meta property="og:url" content="{og_url}">
 <meta property="og:site_name" content="뎁센드 갤러리">
@@ -128,7 +178,7 @@ def page_template(title, description, canonical_path, og_image_alt, jsonld, h1, 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
-<meta name="twitter:image" content="https://www.depthend-gallery.com/images/image_02.png">
+<meta name="twitter:image" content="{og_image}">
 
 <!-- JSON-LD 구조화 데이터 -->
 <script type="application/ld+json">
@@ -209,6 +259,9 @@ def build_detail_page(e):
 
     desc_html = "\n".join(f"      <p>{html.escape(p)}</p>" for p in desc.split("\n\n") if p.strip())
 
+    fallback_alt = f"뎁센드 갤러리 {hall} 전시 — {title_raw}"
+    feature_html, grid_html, og_image, og_image_alt = build_photos(no, fallback_alt)
+
     body = f'''    <p style="font-size:0.6rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500;">No.{no} · {html.escape(hall_info['label'])}</p>
     <h1 style="font-size:1.6rem;font-weight:700;color:var(--charcoal);margin-bottom:24px;line-height:1.4;">{title_h1}</h1>
     <table class="pricing-table" style="margin-bottom:32px;">
@@ -216,10 +269,10 @@ def build_detail_page(e):
       <tr><td>장소</td><td>{html.escape(hall_info['label'])} ({html.escape(hall_info['address'])})</td></tr>
 {artist_row}      <tr><td>유형</td><td>{html.escape(type_)}</td></tr>
     </table>
-    <div style="font-size:0.85rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
+{feature_html}    <div style="font-size:0.85rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
 {desc_html}
     </div>
-    <blockquote class="instagram-media" data-instgrm-permalink="{insta_link}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0 0 32px;max-width:540px;min-width:260px;padding:0;width:100%;"></blockquote>
+{grid_html}    <blockquote class="instagram-media" data-instgrm-permalink="{insta_link}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0 0 32px;max-width:540px;min-width:260px;padding:0;width:100%;"></blockquote>
     <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
     <p style="font-size:0.78rem;color:var(--mid);font-weight:300;">이 전시가 열린 공간 → <a href="{hall_info['href']}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">{html.escape(hall_info['label'])} 대관 안내</a></p>'''
 
@@ -227,10 +280,11 @@ def build_detail_page(e):
         title=title_esc,
         description=meta_desc,
         canonical_path=f"/archive/{no}",
-        og_image_alt=f"뎁센드 갤러리 {hall} 전시 — {title_raw}",
+        og_image_alt=html.escape(og_image_alt, quote=True),
         jsonld=jsonld,
         h1=title_h1,
         body_html=body,
+        og_image=og_image,
     )
 
 
