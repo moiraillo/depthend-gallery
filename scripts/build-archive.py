@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Build the 183 exhibition archive detail pages (/archive/{no}.html) and the
+/archive listing page from scripts/archive-data.json.
+
+Data source: scripts/archive-data.json (parsed once from
+docs/site-upgrade/전시이력.md + docs/site-upgrade/archive/*.md, which are
+removed after this content is reflected into the site). Re-run this script
+any time archive-data.json changes.
+
+Usage: python3 scripts/build-archive.py
+"""
+import json, os, re, sys, html
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+with open(os.path.join(REPO, "scripts", "archive-data.json"), encoding="utf-8") as f:
+    ENTRIES = json.load(f)
+
+HALL_INFO = {
+    "1관": {"href": "/hall1", "label": "뎁센드 갤러리 1관", "address": "서울시 성동구 뚝섬로 9길 11-1"},
+    "2관": {"href": "/hall2", "label": "뎁센드 갤러리 2관", "address": "서울시 성동구 광나루로2길 34 보성빌딩 B1"},
+}
+
+
+def parse_period(period):
+    s = period.strip()
+    m = re.match(r"^(\d{4})\.", s)
+    if not m:
+        return (None, None)
+    year = m.group(1)
+    m = re.match(r"^(\d{4})\.(\d{2})\s*\(~(\d{2})\.(\d{2})\)$", s)
+    if m:
+        y, _mo, em, ed = m.groups()
+        return (None, f"{y}-{em}-{ed}")
+    m = re.match(r"^(\d{4})\.(\d{2})\s*\(\d+일\)$", s)
+    if m:
+        y, mo = m.groups()
+        return (f"{y}-{mo}", f"{y}-{mo}")
+    m = re.match(r"^(\d{4})\.(\d{2})\.(\d{2})[–-]\s*$", s)
+    if m:
+        y, mo, d = m.groups()
+        return (f"{y}-{mo}-{d}", None)
+    m = re.match(r"^(\d{4})\.(\d{2})\.(\d{2})[–-](\d{4})\.(\d{2})\.(\d{2})$", s)
+    if m:
+        y1, m1, d1, y2, m2, d2 = m.groups()
+        return (f"{y1}-{m1}-{d1}", f"{y2}-{m2}-{d2}")
+    m = re.match(r"^(\d{4})\.(\d{2})\.(\d{2})[–-](\d{2})\.(\d{2})$", s)
+    if m:
+        y, m1, d1, m2, d2 = m.groups()
+        return (f"{y}-{m1}-{d1}", f"{y}-{m2}-{d2}")
+    m = re.match(r"^(\d{4})\.(\d{2})[–-](\d{2})$", s)
+    if m:
+        y, m1, m2 = m.groups()
+        return (f"{y}-{m1}", f"{y}-{m2}")
+    m = re.match(r"^(\d{4})\.(\d{2})\.(\d{2})$", s)
+    if m:
+        y, mo, d = m.groups()
+        return (f"{y}-{mo}-{d}", f"{y}-{mo}-{d}")
+    m = re.match(r"^(\d{4})\.(\d{2})$", s)
+    if m:
+        y, mo = m.groups()
+        return (f"{y}-{mo}", f"{y}-{mo}")
+    return (year, year)
+
+
+def insta_url(code):
+    if code.startswith("reel/"):
+        return f"https://www.instagram.com/{code}/"
+    return f"https://www.instagram.com/p/{code}/"
+
+
+# ---------------------------------------------------------------
+# Extract shared boilerplate (style block, nav, footer+scripts) from the
+# current archive.html, so every generated page stays visually consistent
+# with the rest of the site without duplicating the CSS by hand here.
+# ---------------------------------------------------------------
+with open(os.path.join(REPO, "archive.html"), encoding="utf-8") as f:
+    base = f.read()
+
+style_start = base.index('<link rel="preconnect" href="https://fonts.googleapis.com">')
+style_end = base.index("</style>") + len("</style>")
+STYLE_BLOCK = base[style_start:style_end]
+
+verif_start = style_end
+verif_end = base.index("</head>")
+VERIFICATION_TAGS = base[verif_start:verif_end].strip()
+
+nav_start = base.index('<nav id="top">')
+nav_end = base.index("</nav>") + len("</nav>")
+# Pages live under /archive/{no}.html (one path segment deep), so the shared
+# nav's logo image reference must be root-relative here, unlike the top-level
+# pages where a plain "images/..." relative path already works.
+NAV_BLOCK = base[nav_start:nav_end].replace('src="images/', 'src="/images/')
+
+footer_start = base.index("<!-- FOOTER -->")
+footer_end = base.index("</body>")
+FOOTER_SCRIPT_BLOCK = base[footer_start:footer_end]
+
+
+def page_template(title, description, canonical_path, og_image_alt, jsonld, h1, body_html):
+    og_url = f"https://www.depthend-gallery.com{canonical_path}"
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+
+<!-- Primary SEO Meta -->
+<meta name="description" content="{description}">
+<meta name="author" content="뎁센드 갤러리">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{og_url}">
+
+<!-- Open Graph (SNS 공유 최적화) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="https://www.depthend-gallery.com/images/image_02.png">
+<meta property="og:image:alt" content="{og_image_alt}">
+<meta property="og:url" content="{og_url}">
+<meta property="og:site_name" content="뎁센드 갤러리">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="https://www.depthend-gallery.com/images/image_02.png">
+
+<!-- JSON-LD 구조화 데이터 -->
+<script type="application/ld+json">
+{jsonld}
+</script>
+{STYLE_BLOCK}
+{VERIFICATION_TAGS}
+</head>
+<body>
+{NAV_BLOCK}
+<div style="padding-top:62px;">
+<section style="background:#fff;padding:80px 0;border-top:1px solid #e8e8e8;">
+  <div style="max-width:760px;margin:0 auto;padding:0 80px;">
+{body_html}
+  </div>
+</section>
+</div>
+
+{FOOTER_SCRIPT_BLOCK}
+<script async src="//www.instagram.com/embed.js"></script>
+</body>
+</html>
+'''
+
+
+def build_detail_page(e):
+    no = e["no"]
+    title_raw = e["title"]
+    period = e["period"]
+    hall = e["hall"]
+    artist = e["artist"]
+    type_ = e["type"]
+    insta = e["insta"]
+    desc = e["desc"]
+
+    hall_info = HALL_INFO[hall]
+    page_title = f"No.{no} {title_raw} | {period} | 성수 뎁센드 갤러리 {hall}"
+    meta_desc = f"{title_raw} ({period}, {hall_info['label']}) - {artist}의 {type_}. " + (desc[:80] + ("…" if len(desc) > 80 else ""))
+    meta_desc = html.escape(meta_desc, quote=True)
+    title_esc = html.escape(page_title, quote=True)
+    title_h1 = html.escape(title_raw)
+
+    start_date, end_date = parse_period(period)
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ExhibitionEvent",
+                "name": title_raw,
+                "startDate": start_date,
+                "endDate": end_date,
+                "location": {
+                    "@type": "Place",
+                    "name": hall_info["label"],
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": hall_info["address"],
+                        "addressLocality": "성동구",
+                        "addressRegion": "서울특별시",
+                        "addressCountry": "KR",
+                    },
+                },
+                "performer": artist if artist != "—" else None,
+                "description": desc,
+                "url": f"https://www.depthend-gallery.com/archive/{no}",
+            }
+        ],
+    }
+    # drop None fields
+    ev = jsonld_obj["@graph"][0]
+    ev_clean = {k: v for k, v in ev.items() if v is not None}
+    jsonld_obj["@graph"][0] = ev_clean
+    jsonld = json.dumps(jsonld_obj, ensure_ascii=False, indent=2)
+
+    insta_link = insta_url(insta)
+    artist_row = f'''      <tr><td>작가·단체</td><td>{html.escape(artist)}</td></tr>
+''' if artist != "—" else ""
+
+    desc_html = "\n".join(f"      <p>{html.escape(p)}</p>" for p in desc.split("\n\n") if p.strip())
+
+    body = f'''    <p style="font-size:0.6rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500;">No.{no} · {html.escape(hall_info['label'])}</p>
+    <h1 style="font-size:1.6rem;font-weight:700;color:var(--charcoal);margin-bottom:24px;line-height:1.4;">{title_h1}</h1>
+    <table class="pricing-table" style="margin-bottom:32px;">
+      <tr><td>기간</td><td>{html.escape(period)}</td></tr>
+      <tr><td>장소</td><td>{html.escape(hall_info['label'])} ({html.escape(hall_info['address'])})</td></tr>
+{artist_row}      <tr><td>유형</td><td>{html.escape(type_)}</td></tr>
+    </table>
+    <div style="font-size:0.85rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
+{desc_html}
+    </div>
+    <blockquote class="instagram-media" data-instgrm-permalink="{insta_link}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0 0 32px;max-width:540px;min-width:260px;padding:0;width:100%;"></blockquote>
+    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
+    <p style="font-size:0.78rem;color:var(--mid);font-weight:300;">이 전시가 열린 공간 → <a href="{hall_info['href']}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">{html.escape(hall_info['label'])} 대관 안내</a></p>'''
+
+    return page_template(
+        title=title_esc,
+        description=meta_desc,
+        canonical_path=f"/archive/{no}",
+        og_image_alt=f"뎁센드 갤러리 {hall} 전시 — {title_raw}",
+        jsonld=jsonld,
+        h1=title_h1,
+        body_html=body,
+    )
+
+
+def main():
+    out_dir = os.path.join(REPO, "archive")
+    os.makedirs(out_dir, exist_ok=True)
+    for e in ENTRIES:
+        html_out = build_detail_page(e)
+        path = os.path.join(out_dir, f"{e['no']}.html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html_out)
+    print(f"Generated {len(ENTRIES)} archive detail pages in {out_dir}")
+
+
+if __name__ == "__main__":
+    main()
