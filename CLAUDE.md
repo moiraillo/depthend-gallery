@@ -140,5 +140,10 @@
 
 ## TODO
 - 네이버 블로그 개설 여부 미결정 (개설 시 blog-rank에 블로그 ID 등록해서 추적)
-- Google Search Console / Naver Search Advisor에 새 도메인(`www.depthend-gallery.com`) 재등록 + sitemap.xml 재제출 필요 (기존 vercel.app 등록은 그대로 둬도 무방하나 새 도메인 기준으로 별도 등록 필요)
 - Google/Naver 색인 완료까지 2~4주 소요 예정
+
+## 완료된 작업 (2026-12-19)
+- 커스텀 도메인 `depthend-gallery.com` 구매·연결, 전 페이지 SEO URL `www.depthend-gallery.com`으로 교체
+- Google Search Console 도메인 속성 등록 + 소유권 확인(DNS TXT) 완료
+- Naver Search Advisor 사이트 등록 + 소유권 확인(HTML 태그) + sitemap.xml 제출 완료
+- 네이버 웹페이지 수집 요청: index/hall1/hall2/location/archive 5개 URL 전부 제출
