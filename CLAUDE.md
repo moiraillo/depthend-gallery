@@ -21,10 +21,10 @@
 ├── sitemap.xml       - SEO 사이트맵
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
 ├── vercel.json        - Vercel 배포 설정 (rewrites만 사용)
-└── images/            - 원본 소스 이미지 (HTML에서 직접 참조되지 않음, 백업/원본용)
+└── images/            - 실제 이미지 파일 (모든 페이지에서 <img src="images/...">로 직접 참조됨)
 ```
 
-**이미지 처리 방식**: 모든 페이지 이미지는 Base64로 인코딩되어 HTML에 직접 임베드되어 있음 (외부 이미지 호스팅 없음). `images/` 폴더는 원본 파일 백업용이며 HTML에서 직접 `src="images/..."`로 참조하지 않음.
+**이미지 처리 방식**: `images/` 폴더의 실제 파일을 `<img src="images/image_XX.ext">`로 참조 (2026-12-19부터 — 이전엔 Base64로 HTML에 직접 임베드했으나 페이지 용량이 과도하게 커지는 문제(index.html 1.9MB 등)로 분리함). 새 이미지 추가 시 `images/`에 파일로 저장 후 상대 경로로 참조할 것 — Base64 재임베드 금지.
 
 ## vercel.json 라우팅
 ```json
@@ -143,6 +143,7 @@
 - Google/Naver 색인 완료까지 2~4주 소요 예정
 
 ## 완료된 작업 (2026-12-19)
+- SEO/GEO 감사 후 개선 작업 1단계: Base64 인라인 이미지 → `images/` 폴더 실제 파일 참조로 전환 (index.html 1.9MB→32KB 등 전체 페이지 대폭 경량화, Core Web Vitals/크롤러 접근성 개선)
 - 커스텀 도메인 `depthend-gallery.com` 구매·연결, 전 페이지 SEO URL `www.depthend-gallery.com`으로 교체
 - Google Search Console 도메인 속성 등록 + 소유권 확인(DNS TXT) 완료
 - Naver Search Advisor 사이트 등록 + 소유권 확인(HTML 태그) + sitemap.xml 제출 완료
