@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -30 820 750" width="1312" height="1200" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <title>뎁센드 갤러리 2관 도면 (성수동 32평, 층고 3.3m)</title>
+  <style>
+    .wall{fill:#fff;stroke:#000;stroke-width:6;stroke-linejoin:miter}
+    .col{fill:#000}
+    .mw{fill:#d9d9d9;stroke:#000;stroke-width:1.2}
+    .dim{stroke:#000;stroke-width:1;marker-start:url(#ar);marker-end:url(#ar)}
+    .tick{stroke:#000;stroke-width:1}
+    .dt{font-size:11px;fill:#000;text-anchor:middle}
+    .room{font-size:15px;font-weight:700;fill:#000;text-anchor:middle;letter-spacing:1px}
+    .sub{font-size:10px;fill:#000;text-anchor:middle}
+    .open{fill:#fff;stroke:#000;stroke-width:1.2}
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#000"/></marker></defs>
+  <rect x="40" y="-30" width="820" height="750" fill="#fff"/>
+  <text x="430" y="0" class="room" style="font-size:17px">뎁센드 갤러리 2관 도면</text>
+
+  <!-- 외벽 -->
+  <path class="wall" d="M110 70 L748 70 L748 443 L358 443 L358 565 L185 565 L185 658 L110 658 Z"/>
+  <!-- 기둥 -->
+  <path class="col" d="M110 70 H175 V90 H133 V118 H110 Z"/>
+  <rect class="col" x="437" y="70" width="30" height="20"/>
+  <path class="col" d="M668 70 H748 V118 H725 V90 H668 Z"/>
+  <rect class="col" x="110" y="425" width="23" height="28"/>
+  <rect class="col" x="462" y="425" width="28" height="18"/>
+  <!-- 이동식 가벽 -->
+  <rect class="mw" x="293" y="245" width="199" height="17"/>
+  <text x="392" y="258" class="sub" >이동식 가벽</text>
+  <!-- 이동식 가벽 치수 -->
+  <line class="dim" x1="293" y1="232" x2="510" y2="232"/>
+  <g class="tick"><line x1="293" y1="226" x2="293" y2="240"/><line x1="510" y1="226" x2="510" y2="240"/></g>
+  <text x="401" y="226" class="dt">3,300</text>
+  <rect class="mw" x="492" y="245" width="18" height="198"/>
+  <text x="505" y="344" class="sub"  transform="rotate(-90 505 344)">이동식 가벽</text>
+  <!-- 데스크 -->
+  <rect x="515" y="397" width="86" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="558" y="414" class="sub">데스크</text>
+  <!-- 개구부 -->
+  <rect class="open" x="607" y="437" width="53" height="12"/>
+  <rect class="open" x="306" y="559" width="39" height="12"/>
+
+
+  <!-- 치수: 전체 폭 -->
+  <line class="dim" x1="110" y1="44" x2="748" y2="44"/>
+  <g class="tick"><line x1="110" y1="36" x2="110" y2="66"/><line x1="748" y1="36" x2="748" y2="66"/></g>
+  <text x="429" y="39" class="dt">10,880</text>
+  <!-- 상단 벽 구간 -->
+  <line class="dim" x1="175" y1="108" x2="437" y2="108"/>
+  <text x="306" y="124" class="dt">4,250</text>
+  <line class="dim" x1="467" y1="108" x2="668" y2="108"/>
+  <text x="568" y="124" class="dt">3,130</text>
+  <!-- 좌측 전체 -->
+  <line class="dim" x1="88" y1="70" x2="88" y2="658"/>
+  <g class="tick"><line x1="80" y1="70" x2="106" y2="70"/><line x1="80" y1="658" x2="106" y2="658"/></g>
+  <text x="76" y="364" class="dt" transform="rotate(-90 76 364)">9,710</text>
+  <!-- 좌측 벽 구간 -->
+  <line class="dim" x1="152" y1="118" x2="152" y2="425"/>
+  <text x="170" y="272" class="dt" transform="rotate(-90 170 272)">5,050</text>
+  <line class="dim" x1="152" y1="453" x2="152" y2="658"/>
+  <text x="170" y="556" class="dt" transform="rotate(-90 170 556)">3,300</text>
+  <!-- 우측 -->
+  <line class="dim" x1="770" y1="70" x2="770" y2="443"/>
+  <g class="tick"><line x1="752" y1="70" x2="778" y2="70"/><line x1="752" y1="443" x2="778" y2="443"/></g>
+  <text x="790" y="256" class="dt" transform="rotate(90 790 256)">6,250</text>
+  <line class="dim" x1="712" y1="118" x2="712" y2="443"/>
+  <text x="700" y="280" class="dt" transform="rotate(-90 700 280)">5,200</text>
+  <!-- 하단 단차 -->
+  <line class="dim" x1="358" y1="433" x2="462" y2="433"/>
+  <text x="410" y="427" class="dt">1,700</text>
+  <line class="dim" x1="347" y1="443" x2="347" y2="565"/>
+  <text x="334" y="504" class="dt" transform="rotate(-90 334 504)">2,000</text>
+  <line class="dim" x1="185" y1="578" x2="358" y2="578"/>
+  <text x="272" y="594" class="dt">3,000</text>
+  <line class="dim" x1="110" y1="680" x2="358" y2="680"/>
+  <g class="tick"><line x1="110" y1="662" x2="110" y2="688"/><line x1="358" y1="570" x2="358" y2="688"/></g>
+  <text x="234" y="698" class="dt">4,370</text>
+  <line class="dim" x1="492" y1="462" x2="607" y2="462"/>
+  <text x="550" y="478" class="dt">1,900</text>
+  <line class="dim" x1="660" y1="462" x2="748" y2="462"/>
+  <text x="704" y="478" class="dt">1,000</text>
+  <line class="dim" x1="368" y1="500" x2="748" y2="500"/>
+  <g class="tick"><line x1="368" y1="492" x2="368" y2="508"/><line x1="748" y1="447" x2="748" y2="508"/></g>
+  <text x="558" y="518" class="dt">6,510</text>
+
+  <text x="420" y="640" class="sub" style="text-anchor:start">단위 mm · 작품 설치 가능 벽면 총 40m (가벽 포함)</text>
+  <text x="420" y="656" class="sub" style="text-anchor:start">이동식 가벽 3,300 × 높이 2,400, 2개 · 검은색 = 기둥</text>
+  <text x="633" y="478" class="dt" style="font-weight:700">출입구</text>
+</svg>
