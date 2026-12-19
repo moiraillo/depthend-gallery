@@ -29,6 +29,10 @@
     {
       "source": "/faq",
       "destination": "/faq.html"
+    },
+    {
+      "source": "/archive/:no",
+      "destination": "/archive/:no.html"
     }
   ]
 }
