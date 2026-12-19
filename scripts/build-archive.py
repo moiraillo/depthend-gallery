@@ -198,7 +198,6 @@ def page_template(title, description, canonical_path, og_image_alt, jsonld, h1, 
 </div>
 
 {FOOTER_SCRIPT_BLOCK}
-<script async src="//www.instagram.com/embed.js"></script>
 </body>
 </html>
 '''
@@ -272,8 +271,7 @@ def build_detail_page(e):
 {feature_html}    <div style="font-size:0.85rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
 {desc_html}
     </div>
-{grid_html}    <blockquote class="instagram-media" data-instgrm-permalink="{insta_link}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0 0 32px;max-width:540px;min-width:260px;padding:0;width:100%;"></blockquote>
-    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
+{grid_html}    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
     <p style="font-size:0.78rem;color:var(--mid);font-weight:300;">이 전시가 열린 공간 → <a href="{hall_info['href']}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">{html.escape(hall_info['label'])} 대관 안내</a></p>'''
 
     return page_template(
