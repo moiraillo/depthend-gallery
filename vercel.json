@@ -33,10 +33,6 @@
     {
       "source": "/archive/:no",
       "destination": "/archive/:no.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html"
     }
   ]
 }

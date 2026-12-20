@@ -20,7 +20,6 @@
 ├── archive.html     - 전시 아카이브 목록 (183건 텍스트 목록 + 관/유형/연도 필터)
 ├── archive/{No}.html - 전시 상세 페이지 183개 (scripts/build-archive.py로 생성)
 ├── faq.html         - 자주 묻는 질문 25문항 (전체 FAQPage)
-├── about.html       - 갤러리 실적 ("숫자로 보는 뎁센드")
 ├── scripts/
 │   ├── archive-data.json   - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개)
 │   ├── archive_photos.json - 전시별 사진 경로·대체 텍스트 (No를 키로, photos[].src/alt — src는 /images/archive/{No}/{n}.jpg 루트 상대경로)
@@ -51,8 +50,7 @@
     {"source": "/location", "destination": "/location.html"},
     {"source": "/archive", "destination": "/archive.html"},
     {"source": "/faq", "destination": "/faq.html"},
-    {"source": "/archive/:no", "destination": "/archive/:no.html"},
-    {"source": "/about", "destination": "/about.html"}
+    {"source": "/archive/:no", "destination": "/archive/:no.html"}
   ]
 }
 ```
@@ -63,6 +61,7 @@
 ### index.html - 메인 페이지
 - 히어로 슬라이더 (`sliderTrack`), 4초 자동 전환
 - 1관/2관 카드 + 자세히 보기 버튼 (`href="/hall1"`, `/hall2"` — 절대 경로, 앵커(`#`) 아님)
+- "두 개의 공간"(`#rooms`) 섹션 하단에 Partners(함께한 학교·단체)·Programs(작가 지원 프로그램) 블록 — 2026-12-20 삭제된 `/about` 페이지 내용 중 일부를 이관
 - 인스타그램 섹션
 - JS: main slider(`sliderTrack`) + reveal observer
 - FAQPage JSON-LD 없음(전체 FAQ는 `/faq`에만 — 중복 방지)
@@ -104,10 +103,6 @@
 - 25문항 전체를 화면에 노출(예약·결제/서류/이용 시간·운영/공간·설치/위치·주차/홍보·용도 6개 섹션) + 동일한 FAQPage JSON-LD
 - hall1/hall2의 FAQ 서브셋과 반드시 원문 일치 (문구 변경 시 양쪽 다 수정)
 
-### about.html - 갤러리 실적
-- "숫자로 보는 뎁센드": 누적 전시·행사 183건, 연도별/관별/유형별 통계, 함께한 학교·단체, 작가 지원 프로그램
-- 통계 수치는 `scripts/archive-data.json` 집계와 반드시 일치해야 함 (전시 추가 시 재계산)
-
 ## 대관료 (최신: 2026-09-20 기준)
 
 ### 1관 (11평)
@@ -139,7 +134,7 @@
 ## SEO 설정
 - 타겟 키워드: 갤러리 대관, 갤러리 대여, 서울 갤러리 대관, 졸업전시 대관
 - 각 페이지: 고유 title/description/canonical, Open Graph(og:image 포함), JSON-LD(LocalBusiness + WebSite 공통, FAQPage는 `/faq`·`hall1`·`hall2`에만)
-- **FAQPage 중복 금지**: 화면에 보이는 FAQ가 없는 페이지(index/location/archive/about)에는 FAQPage JSON-LD를 넣지 않는다. 화면 텍스트와 JSON-LD 텍스트는 항상 100% 일치해야 함
+- **FAQPage 중복 금지**: 화면에 보이는 FAQ가 없는 페이지(index/location/archive)에는 FAQPage JSON-LD를 넣지 않는다. 화면 텍스트와 JSON-LD 텍스트는 항상 100% 일치해야 함
 - Google Search Console / Naver Search Advisor 등록 완료, sitemap.xml 제출 완료 (189개 URL)
 
 ## 디자인 스펙
@@ -148,7 +143,7 @@
 - 이미지 비율: 4:3 (PC/모바일 동일)
 - 로고: 헤더에만 (푸터 로고 없음)
 - 모바일: 로고 상단 + 메뉴 하단 배치, vertical divider 비표시
-- 네비게이션: 갤러리 소개 / 뎁센드 갤러리 1관 / 뎁센드 갤러리 2관 / 오시는 길 / 전시 아카이브 / FAQ / 갤러리 실적 (7개, 전 페이지 공통 — 새 페이지 추가 시 전부 갱신)
+- 네비게이션: 갤러리 소개 / 뎁센드 갤러리 1관 / 뎁센드 갤러리 2관 / 오시는 길 / 전시 아카이브 / FAQ (6개, 전 페이지 공통 — 새 페이지 추가 시 전부 갱신). "갤러리 실적"은 2026-12-20 삭제
 
 ## 슬라이더 CSS 핵심 규칙
 ```css
@@ -167,7 +162,7 @@
 3. **vercel.json은 `routes` 금지** — `redirects`/`rewrites`/`cleanUrls`만 사용
 4. **가격/연락처 등 반복 정보 수정 시 관련 파일 전부 확인** (위 "대관료" 섹션 참고)
 5. **FAQ 문구 수정 시 화면 텍스트와 JSON-LD를 항상 같이 수정** — `faq.html`(전체 25문항)과 `hall1.html`/`hall2.html`(서브셋)에 같은 문항이 있으면 전부 동일하게
-6. **아카이브 추가/수정은 `scripts/archive-data.json` → `python3 scripts/build-archive.py` 순서로** — `archive/{No}.html`을 직접 손으로 고치지 말 것(다음 빌드 때 덮어써짐). 추가 시 `archive.html` 목록, `sitemap.xml`, `about.html` 통계도 함께 갱신
+6. **아카이브 추가/수정은 `scripts/archive-data.json` → `python3 scripts/build-archive.py` 순서로** — `archive/{No}.html`을 직접 손으로 고치지 말 것(다음 빌드 때 덮어써짐). 추가 시 `archive.html` 목록, `sitemap.xml`도 함께 갱신
 7. **archive/ 하위 페이지의 로고 등 공유 이미지는 `/images/...` 루트 상대경로 사용** — 다른 최상위 페이지의 `images/...` 상대경로를 그대로 복사하면 깨짐
 8. **문안 임의 변경 금지** — hall1/hall2/FAQ 문구는 운영자가 확정한 내용(`docs/site-upgrade/` 기반, 현재는 삭제됨)이므로 바닥 재질 설명, "연결 공간", "무인 운영" 등 금지 표현을 다시 쓰지 말고, 사실 확인 없이 새 정책(환불 규정, 할인 등)을 지어내지 말 것
 
@@ -194,6 +189,7 @@
 - 용도별 페이지(예: "졸업전시·단체전 대관") 신설 검토 — 아카이브가 쌓였으니 운영자가 다음 단계로 요청할 예정
 
 ## 완료된 작업 (2026-12-20)
+- `/about` 페이지("숫자로 보는 뎁센드") 전체 삭제, 네비게이션에서 "갤러리 실적" 제거(7개→6개). 통계(연도/관/유형별)는 삭제, Partners(함께한 학교·단체)·Programs(작가 지원 프로그램) 블록만 index.html "두 개의 공간" 섹션 하단으로 이관. 작가 지원 프로그램은 운영자 요청으로 "전시 공모"·"디퓨저 패키지 제작" 2개 항목 제외하고 "그룹전 멤버 매칭"(신청 구글폼 링크 추가)·"인스타그램 홍보" 2개만 유지. vercel.json/sitemap.xml에서 /about 라우팅·URL 제거
 - 아카이브 상세 페이지 인스타그램 임베드(blockquote + embed.js) 제거 — 사진이 직접 반영돼 임베드가 중복/불필요해짐. "인스타그램에서 원문 보기" 링크는 유지
 - 아카이브 상세 페이지 사진 973장 반영 — 운영자가 로컬 세션에서 인스타그램 내보내기 사진을 전시별(최대 8장)로 정리해 `content/site-upgrade` 브랜치에 업로드, 긴 변 1000px/JPEG로 웹 최적화된 상태로 전달받음. `images/archive/{No}/{n}.jpg` + `scripts/archive_photos.json`으로 영구 반영하고 `build-archive.py`에 대표 이미지(og:image 겸용)·3열 갤러리 그리드·width/height·loading="lazy" 로직 추가, 183개 페이지 재생성. No.133(릴스만 있는 공연)은 명세대로 사진 없이 텍스트+인스타 링크만 유지
 
