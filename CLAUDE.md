@@ -42,7 +42,8 @@
   "trailingSlash": false,
   "redirects": [
     {"source": "/:path*", "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
-     "destination": "https://www.depthend-gallery.com/:path*", "permanent": true}
+     "destination": "https://www.depthend-gallery.com/:path*", "permanent": true},
+    {"source": "/about", "destination": "/#rooms", "permanent": true}
   ],
   "rewrites": [
     {"source": "/hall1", "destination": "/hall1.html"},
@@ -195,6 +196,7 @@
 - 용도별 페이지(예: "졸업전시·단체전 대관") 신설 검토 — 아카이브가 쌓였으니 운영자가 다음 단계로 요청할 예정
 
 ## 완료된 작업 (2026-12-20)
+- 구조 변경(`/about` 삭제 등)에 따른 SEO 후속 조치: `/about` → `/#rooms`(Partners·Programs가 이사한 위치) 301 리다이렉트 추가(죽은 링크·404 방지), sitemap.xml 전체 189개 URL의 lastmod를 2026-12-20으로 갱신(오늘 실제로 전부 변경됐으므로). Google Search Console/Naver Search Advisor에 sitemap 재제출 + `/about` URL 제거 요청 + index.html 재색인 요청은 운영자가 직접 콘솔에서 처리 필요(API 접근 불가)
 - 메뉴·본문 글자 크기 확대 ("옵션 A") — 운영자에게 현재/A/B/C 4가지 크기 비교 이미지(PC·모바일)를 보여주고 A안으로 결정. 메뉴 0.8125rem(13px, 모바일도 동일하게 통일), 본문 1단계 0.9375rem(15px), 본문 2단계(강조) 1rem(16px)로 전 페이지 통일. 라벨/버튼/각주는 변경 없음. archive 183개 페이지는 build-archive.py 재실행으로 자동 반영
 - `/about` 페이지("숫자로 보는 뎁센드") 전체 삭제, 네비게이션에서 "갤러리 실적" 제거(7개→6개). 통계(연도/관/유형별)는 삭제, Partners(함께한 학교·단체)·Programs(작가 지원 프로그램) 블록만 index.html "두 개의 공간" 섹션 하단으로 이관. 작가 지원 프로그램은 운영자 요청으로 "전시 공모"·"디퓨저 패키지 제작" 2개 항목 제외하고 "그룹전 멤버 매칭"(신청 구글폼 링크 추가)·"인스타그램 홍보" 2개만 유지. vercel.json/sitemap.xml에서 /about 라우팅·URL 제거
 - 아카이브 상세 페이지 인스타그램 임베드(blockquote + embed.js) 제거 — 사진이 직접 반영돼 임베드가 중복/불필요해짐. "인스타그램에서 원문 보기" 링크는 유지

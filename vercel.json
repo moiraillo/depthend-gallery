@@ -7,6 +7,11 @@
       "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
       "destination": "https://www.depthend-gallery.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#rooms",
+      "permanent": true
     }
   ],
   "rewrites": [
