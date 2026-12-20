@@ -27,11 +27,12 @@
 ├── sitemap.xml       - SEO 사이트맵 (189개 URL: 루트 6개 + 아카이브 상세 183개)
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
 ├── vercel.json        - Vercel 배포 설정 (redirects + rewrites, routes 금지)
+├── .vercelignore       - 배포 제외 목록(CLAUDE.md, scripts/ — 사이트에 필요 없는 파일이 공개 URL로 노출되지 않도록 함, 2026-12-20 추가)
 └── images/            - 실제 이미지 파일 (모든 페이지에서 <img src="images/...">로 직접 참조됨)
     └── archive/{No}/{n}.jpg - 전시 아카이브 사진 973장 (No당 최대 8장, 긴 변 1000px, 인스타그램 내보내기에서 선별)
 ```
 
-**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가한다. 이후 `python3 scripts/build-archive.py` 실행 → `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리). `archive.html` 목록 페이지와 `sitemap.xml`은 현재 수동 갱신(183건 일괄 생성 시점 기준) — 항목을 추가할 때는 두 파일에도 직접 반영할 것.
+**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가한다. 이후 `python3 scripts/build-archive.py` 실행 → `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리) **+ hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션도 해당 관의 최신 6건으로 자동 갱신**(제목에 "(예정)"이 붙은 미개최 전시는 제외). `archive.html` 목록 페이지와 `sitemap.xml`은 현재 수동 갱신(183건 일괄 생성 시점 기준) — 항목을 추가할 때는 두 파일에도 직접 반영할 것.
 
 **이미지 처리 방식**: `images/` 폴더의 실제 파일을 `<img src="images/image_XX.ext">`로 참조 (2026-12-19부터 — 이전엔 Base64로 HTML에 직접 임베드했으나 페이지 용량이 과도하게 커지는 문제(index.html 1.9MB 등)로 분리함). 새 이미지 추가 시 `images/`에 파일로 저장 후 상대 경로로 참조할 것 — Base64 재임베드 금지.
 
@@ -69,15 +70,16 @@
 
 ### hall1.html - 뎁센드 1관
 - 슬라이더 (`h1Track`), 7장 (7번째 슬라이드는 도면 이미지 `images/depthend1_floorplan.png`)
-- 섹션 순서: INTRO → CHECK POINT → 도면 → 대관 비용 → 이용 시간 → 대관 절차(6단계) → 발급 서류 → 시설 → 이용 안내 → FAQ(1관 관련 13문항)
+- 섹션 순서: INTRO → CHECK POINT → 도면 → 대관 비용 → 이용 시간 → 대관 절차(6단계) → 발급 서류 → 시설 → 이용 안내 → FAQ(1관 관련 13문항) → 이 공간에서 열린 최근 전시
 - Room 1·2·3 세 공간 구성 (바닥 재질 설명/"연결 공간"/"무인 운영" 표현 사용 금지)
 - JS: **h1 슬라이더만 포함** (`sliderTrack` 참조 없음 — index용 JS와 절대 공유 금지)
 - `<style>`에 `.reveal { opacity: 1; transform: none; }` 오버라이드 포함 (스크롤 트리거 없이 즉시 표시)
 - FAQPage JSON-LD = 화면에 보이는 FAQ 섹션과 100% 동일한 13문항만 (전체 25문항 아님)
+- **"이 공간에서 열린 최근 전시"**(2026-12-20 추가): 1관 최근 6건을 대표 사진·전시명·기간과 함께 카드로 표시, `/archive/{No}`로 링크. `<!-- RECENT_EXHIBITIONS_START/END -->` 마커 사이를 `scripts/build-archive.py` 실행 시 자동 갱신 — **손으로 수정 금지**(다음 빌드 때 덮어써짐). "(예정)" 표시가 붙은 미개최 전시는 제외하고 선정
 
 ### hall2.html - 뎁센드 2관
 - 슬라이더 (`h2Track`), 13장 (5번째 슬라이드는 도면 이미지 `images/depthend2_floorplan.png`)
-- hall1.html과 동일한 섹션 순서, FAQ는 2관 관련 14문항
+- hall1.html과 동일한 섹션 순서(이 공간에서 열린 최근 전시 포함), FAQ는 2관 관련 14문항
 - JS: **h2 슬라이더만 포함** (`sliderTrack` 참조 없음)
 - 동일하게 `.reveal` 오버라이드 포함
 
@@ -172,6 +174,8 @@
 6. **아카이브 추가/수정은 `scripts/archive-data.json` → `python3 scripts/build-archive.py` 순서로** — `archive/{No}.html`을 직접 손으로 고치지 말 것(다음 빌드 때 덮어써짐). 추가 시 `archive.html` 목록, `sitemap.xml`도 함께 갱신
 7. **archive/ 하위 페이지의 로고 등 공유 이미지는 `/images/...` 루트 상대경로 사용** — 다른 최상위 페이지의 `images/...` 상대경로를 그대로 복사하면 깨짐
 8. **문안 임의 변경 금지** — hall1/hall2/FAQ 문구는 운영자가 확정한 내용(`docs/site-upgrade/` 기반, 현재는 삭제됨)이므로 바닥 재질 설명, "연결 공간", "무인 운영" 등 금지 표현을 다시 쓰지 말고, 사실 확인 없이 새 정책(환불 규정, 할인 등)을 지어내지 말 것
+9. **hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션은 `<!-- RECENT_EXHIBITIONS_START/END -->` 마커 사이를 손으로 고치지 말 것** — `python3 scripts/build-archive.py` 실행 시 자동 갱신되며 수동 수정은 다음 빌드 때 덮어써짐
+10. **새 페이지·주소 추가/삭제 시 `og:url`이 `canonical`과 항상 일치하는지 확인** — 2026-12-20에 hall1/hall2/location/archive/faq 5개 페이지의 og:url이 전부 메인 주소로 잘못 고정돼 있던 걸 발견해 수정함(복붙 실수로 재발하기 쉬움)
 
 ## 알려진 이력 (요약)
 - 서브 페이지 흰 화면 → `.reveal` opacity 오버라이드로 해결
@@ -196,6 +200,10 @@
 - 용도별 페이지(예: "졸업전시·단체전 대관") 신설 검토 — 아카이브가 쌓였으니 운영자가 다음 단계로 요청할 예정
 
 ## 완료된 작업 (2026-12-20)
+- `.vercelignore` 추가(CLAUDE.md, scripts/ 배포 제외 — 그동안 공개 URL로 노출되고 있었음)
+- hall1/hall2/location/archive/faq 5개 페이지의 og:url이 메인 주소로 잘못 고정돼 있던 것을 각 페이지 canonical과 일치하도록 수정
+- hall1.html/hall2.html에 "이 공간에서 열린 최근 전시" 섹션 신설 — 해당 관의 최근 개최 전시 6건(미개최 "(예정)" 제외)을 대표 사진·전시명·기간과 함께 카드로 표시, `/archive/{No}` 링크. `scripts/build-archive.py`가 아카이브 페이지 생성과 함께 이 섹션도 자동 갱신
+- 전 페이지 푸터 저작권 연도 ©2025 → ©2026 갱신 (archive 183개 페이지 포함)
 - 구조 변경(`/about` 삭제 등)에 따른 SEO 후속 조치: `/about` → `/#rooms`(Partners·Programs가 이사한 위치) 301 리다이렉트 추가(죽은 링크·404 방지), sitemap.xml 전체 189개 URL의 lastmod를 2026-12-20으로 갱신(오늘 실제로 전부 변경됐으므로). Google Search Console/Naver Search Advisor에 sitemap 재제출 + `/about` URL 제거 요청 + index.html 재색인 요청은 운영자가 직접 콘솔에서 처리 필요(API 접근 불가)
 - 메뉴·본문 글자 크기 확대 ("옵션 A") — 운영자에게 현재/A/B/C 4가지 크기 비교 이미지(PC·모바일)를 보여주고 A안으로 결정. 메뉴 0.8125rem(13px, 모바일도 동일하게 통일), 본문 1단계 0.9375rem(15px), 본문 2단계(강조) 1rem(16px)로 전 페이지 통일. 라벨/버튼/각주는 변경 없음. archive 183개 페이지는 build-archive.py 재실행으로 자동 반영
 - `/about` 페이지("숫자로 보는 뎁센드") 전체 삭제, 네비게이션에서 "갤러리 실적" 제거(7개→6개). 통계(연도/관/유형별)는 삭제, Partners(함께한 학교·단체)·Programs(작가 지원 프로그램) 블록만 index.html "두 개의 공간" 섹션 하단으로 이관. 작가 지원 프로그램은 운영자 요청으로 "전시 공모"·"디퓨저 패키지 제작" 2개 항목 제외하고 "그룹전 멤버 매칭"(신청 구글폼 링크 추가)·"인스타그램 홍보" 2개만 유지. vercel.json/sitemap.xml에서 /about 라우팅·URL 제거
