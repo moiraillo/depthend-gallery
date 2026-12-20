@@ -271,7 +271,7 @@ def build_detail_page(e):
       <tr><td>장소</td><td>{html.escape(hall_info['label'])} ({html.escape(hall_info['address'])})</td></tr>
 {artist_row}      <tr><td>유형</td><td>{html.escape(type_)}</td></tr>
     </table>
-{feature_html}    <div style="font-size:0.85rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
+{feature_html}    <div style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
 {desc_html}
     </div>
 {grid_html}    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
