@@ -289,6 +289,44 @@ def build_detail_page(e):
     )
 
 
+def build_recent_cards(hall, count=6):
+    """6 most recently HELD (excludes '(예정)' upcoming shows) exhibitions for
+    a hall, newest first, as <a class="recent-card"> cards linking to
+    /archive/{no}. Falls back to the sitewide og:image when a show has no
+    photos (shouldn't happen for real entries, but never crashes on one)."""
+    held = [e for e in ENTRIES if e["hall"] == hall and "(예정)" not in e["title"]]
+    held.sort(key=lambda e: e["no"], reverse=True)
+    cards = []
+    for e in held[:count]:
+        no = e["no"]
+        photos = PHOTOS.get(str(no), {}).get("photos", [])
+        if photos:
+            src, alt = photos[0]["src"], photos[0]["alt"]
+        else:
+            src, alt = "/images/image_02.png", f"{e['hall']} {e['title']}"
+        cards.append(
+            f'      <a class="recent-card" href="/archive/{no}">\n'
+            f'        <div class="thumb"><img src="{src}" alt="{html.escape(alt, quote=True)}" loading="lazy" width="400" height="300"></div>\n'
+            f'        <p class="title">{html.escape(e["title"])}</p>\n'
+            f'        <p class="period">{html.escape(e["period"])}</p>\n'
+            f"      </a>"
+        )
+    return "\n".join(cards)
+
+
+def update_recent_section(filename, hall):
+    path = os.path.join(REPO, filename)
+    with open(path, encoding="utf-8") as f:
+        content = f.read()
+    start_marker = "<!-- RECENT_EXHIBITIONS_START -->"
+    end_marker = "<!-- RECENT_EXHIBITIONS_END -->"
+    start = content.index(start_marker) + len(start_marker)
+    end = content.index(end_marker)
+    content = content[:start] + "\n" + build_recent_cards(hall) + "\n" + content[end:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
 def main():
     out_dir = os.path.join(REPO, "archive")
     os.makedirs(out_dir, exist_ok=True)
@@ -298,6 +336,10 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(html_out)
     print(f"Generated {len(ENTRIES)} archive detail pages in {out_dir}")
+
+    update_recent_section("hall1.html", "1관")
+    update_recent_section("hall2.html", "2관")
+    print("Updated '이 공간에서 열린 최근 전시' section in hall1.html / hall2.html")
 
 
 if __name__ == "__main__":
