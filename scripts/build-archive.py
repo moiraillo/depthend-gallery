@@ -24,6 +24,14 @@ with open(os.path.join(REPO, "scripts", "archive-data.json"), encoding="utf-8") 
 with open(os.path.join(REPO, "scripts", "archive_photos.json"), encoding="utf-8") as f:
     PHOTOS = json.load(f)
 
+# Exhibition intro text / artist statements pulled verbatim from Instagram
+# captions (162 of 183 — the rest keep the short archive-data.json desc only).
+# Keyed by No as a string; each item is {"label": "전시 소개"|"작가 노트", "text": ...}
+# with "\n\n" paragraph breaks and "\n" in-paragraph line breaks (poem-like
+# pieces need the line breaks kept, not collapsed into one line).
+with open(os.path.join(REPO, "scripts", "archive_texts.json"), encoding="utf-8") as f:
+    TEXTS = json.load(f)
+
 
 @functools.lru_cache(maxsize=None)
 def image_dims(rel_src):
@@ -115,6 +123,30 @@ def build_photos(no, fallback_alt):
 
     og_image_url = f"https://www.depthend-gallery.com{feature['src']}"
     return feature_html, grid_html, og_image_url, feature["alt"]
+
+
+def build_text_sections(no):
+    """Render the intro-text/artist-statement block(s) for an entry, verbatim
+    (no editing or summarizing) — paragraph breaks on "\\n\\n", in-paragraph
+    line breaks on "\\n" become <br> (some pieces are poem-like and the line
+    breaks are part of the piece). Entries absent from archive_texts.json
+    (21 of 183) get nothing here and keep only the existing short desc."""
+    items = TEXTS.get(str(no), [])
+    if not items:
+        return ""
+    blocks = []
+    for item in items:
+        paras = [p for p in item["text"].split("\n\n") if p.strip()]
+        paras_html = "\n".join(
+            f"      <p>{html.escape(p).replace(chr(10), '<br>')}</p>" for p in paras
+        )
+        blocks.append(
+            f'    <h2 style="font-size:1.1rem;font-weight:700;color:var(--charcoal);margin:0 0 12px;">{html.escape(item["label"])}</h2>\n'
+            f'    <div style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">\n'
+            f"{paras_html}\n"
+            f"    </div>"
+        )
+    return "\n".join(blocks) + "\n"
 
 
 def insta_url(code):
@@ -263,6 +295,7 @@ def build_detail_page(e):
 
     fallback_alt = f"뎁센드 갤러리 {hall} 전시 — {title_raw}"
     feature_html, grid_html, og_image, og_image_alt = build_photos(no, fallback_alt)
+    text_sections = build_text_sections(no)
 
     body = f'''    <p style="font-size:0.6rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500;">No.{no} · {html.escape(hall_info['label'])}</p>
     <h1 style="font-size:1.6rem;font-weight:700;color:var(--charcoal);margin-bottom:24px;line-height:1.4;">{title_h1}</h1>
@@ -274,7 +307,7 @@ def build_detail_page(e):
 {feature_html}    <div style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
 {desc_html}
     </div>
-{grid_html}    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
+{text_sections}{grid_html}    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
     <p style="font-size:0.78rem;color:var(--mid);font-weight:300;">이 전시가 열린 공간 → <a href="{hall_info['href']}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">{html.escape(hall_info['label'])} 대관 안내</a></p>'''
 
     return page_template(
@@ -327,6 +360,65 @@ def update_recent_section(filename, hall):
         f.write(content)
 
 
+def truncate_artist_for_listing(artist, keep=3, max_before_truncate=4):
+    """Shorten a long comma-separated artist/participant list for the dense
+    archive listing (full list always stays on the detail page). Keeps an
+    "institution · " prefix intact (the " · " only ever appears once in the
+    data) and truncates just the name list to the first `keep` names + "외
+    N명". Short lists, single names, and free-text fields (no commas) pass
+    through unchanged; "—" (no artist on record) is dropped entirely."""
+    if artist == "—":
+        return ""
+    prefix = ""
+    names_part = artist
+    if " · " in artist:
+        prefix, names_part = artist.split(" · ", 1)
+        prefix += " · "
+    names = [n.strip() for n in names_part.split(",")]
+    if len(names) > max_before_truncate:
+        shown = ", ".join(names[:keep])
+        return f"{prefix}{shown} 외 {len(names) - keep}명"
+    return artist
+
+
+def build_archive_rows():
+    """All 183 rows for the /archive listing, newest first, generated
+    straight from archive-data.json so titles/brackets and the artist line
+    can never drift from the detail pages' own data."""
+    rows = []
+    for e in sorted(ENTRIES, key=lambda e: e["no"], reverse=True):
+        artist_line = truncate_artist_for_listing(e["artist"])
+        artist_html = (
+            f'\n          <span class="archive-row-artist">{html.escape(artist_line)}</span>'
+            if artist_line
+            else ""
+        )
+        year = e["period"][:4]
+        rows.append(
+            f'      <a class="archive-row" href="/archive/{e["no"]}" data-hall="{html.escape(e["hall"], quote=True)}" data-type="{html.escape(e["type"], quote=True)}" data-year="{year}">\n'
+            f'        <span class="archive-row-period">{html.escape(e["period"])}</span>\n'
+            f'        <span class="archive-row-title-wrap">\n'
+            f'          <span class="archive-row-title">{html.escape(e["title"])}</span>{artist_html}\n'
+            f"        </span>\n"
+            f'        <span class="archive-row-meta">{html.escape(e["hall"])} · {html.escape(e["type"])}</span>\n'
+            f"      </a>"
+        )
+    return "\n".join(rows)
+
+
+def update_archive_rows():
+    path = os.path.join(REPO, "archive.html")
+    with open(path, encoding="utf-8") as f:
+        content = f.read()
+    start_marker = "<!-- ARCHIVE_ROWS_START -->"
+    end_marker = "<!-- ARCHIVE_ROWS_END -->"
+    start = content.index(start_marker) + len(start_marker)
+    end = content.index(end_marker)
+    content = content[:start] + "\n" + build_archive_rows() + "\n" + content[end:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
 def main():
     out_dir = os.path.join(REPO, "archive")
     os.makedirs(out_dir, exist_ok=True)
@@ -340,6 +432,9 @@ def main():
     update_recent_section("hall1.html", "1관")
     update_recent_section("hall2.html", "2관")
     print("Updated '이 공간에서 열린 최근 전시' section in hall1.html / hall2.html")
+
+    update_archive_rows()
+    print("Updated /archive listing rows in archive.html")
 
 
 if __name__ == "__main__":

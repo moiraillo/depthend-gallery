@@ -17,13 +17,14 @@
 ├── hall1.html       - 뎁센드 1관 상세 (대관 안내 전면 확장관)
 ├── hall2.html       - 뎁센드 2관 상세 (대관 안내 전면 확장관)
 ├── location.html    - 오시는 길
-├── archive.html     - 전시 아카이브 목록 (183건 텍스트 목록 + 관/유형/연도 필터)
+├── archive.html     - 전시 아카이브 목록 (183건 텍스트 목록 + 관/유형/연도 필터). 행 목록은 `<!-- ARCHIVE_ROWS_START/END -->` 사이를 build-archive.py가 생성(수동 수정 금지), 그 바깥(헤더·필터·CSS·JS)만 손으로 편집
 ├── archive/{No}.html - 전시 상세 페이지 183개 (scripts/build-archive.py로 생성)
 ├── faq.html         - 자주 묻는 질문 25문항 (전체 FAQPage)
 ├── scripts/
-│   ├── archive-data.json   - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개)
+│   ├── archive-data.json   - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개). 전시명 괄호는 《》로 통일(2026-12-21)
 │   ├── archive_photos.json - 전시별 사진 경로·대체 텍스트 (No를 키로, photos[].src/alt — src는 /images/archive/{No}/{n}.jpg 루트 상대경로)
-│   └── build-archive.py    - archive-data.json + archive_photos.json → archive/{No}.html 183개 생성하는 빌드 스크립트 (재실행 가능)
+│   ├── archive_texts.json  - 전시 소개문·작가 노트 162건(No를 키로, [{label, text}] — 183건 중 21건은 자료 없어 제외, 인스타그램 본문에서 그대로 발췌·요약·수정 금지)
+│   └── build-archive.py    - archive-data.json + archive_photos.json + archive_texts.json → archive/{No}.html 183개 + archive.html 목록 + hall1/hall2 "최근 전시" 섹션을 생성하는 빌드 스크립트 (재실행 가능)
 ├── sitemap.xml       - SEO 사이트맵 (189개 URL: 루트 6개 + 아카이브 상세 183개)
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
 ├── vercel.json        - Vercel 배포 설정 (redirects + rewrites, routes 금지)
@@ -32,7 +33,7 @@
     └── archive/{No}/{n}.jpg - 전시 아카이브 사진 973장 (No당 최대 8장, 긴 변 1000px, 인스타그램 내보내기에서 선별)
 ```
 
-**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가한다. 이후 `python3 scripts/build-archive.py` 실행 → `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리) **+ hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션도 해당 관의 최신 6건으로 자동 갱신**(제목에 "(예정)"이 붙은 미개최 전시는 제외). `archive.html` 목록 페이지와 `sitemap.xml`은 현재 수동 갱신(183건 일괄 생성 시점 기준) — 항목을 추가할 때는 두 파일에도 직접 반영할 것.
+**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc — 전시명은 《》로 통일)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가하고, 소개문·작가 노트가 있으면 `scripts/archive_texts.json`에 `{label, text}`로 추가(원문 그대로, 요약·수정 금지)한다. 이후 `python3 scripts/build-archive.py` 실행 한 번으로 `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리, 소개문/작가노트는 요약 아래 섹션으로) **+ `archive.html` 목록(관·유형·작가 포함, 작가 많으면 "외 N명"으로 축약) + hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션까지 전부 자동 갱신**(제목에 "(예정)"이 붙은 미개최 전시는 최근 전시에서 제외). `sitemap.xml`만 여전히 수동 갱신 — 항목을 추가할 때 직접 반영할 것.
 
 **이미지 처리 방식**: `images/` 폴더의 실제 파일을 `<img src="images/image_XX.ext">`로 참조 (2026-12-19부터 — 이전엔 Base64로 HTML에 직접 임베드했으나 페이지 용량이 과도하게 커지는 문제(index.html 1.9MB 등)로 분리함). 새 이미지 추가 시 `images/`에 파일로 저장 후 상대 경로로 참조할 것 — Base64 재임베드 금지.
 
@@ -90,13 +91,15 @@
 
 ### archive.html - 전시 아카이브 목록
 - 183건 전체를 최신순 텍스트 목록으로 표시 (관/유형/연도 클라이언트 사이드 필터, 크롤러는 필터 없이 전체 텍스트 읽음)
+- 각 행: 기간 + 전시명(《》 등 데이터 그대로) + 작가(4명 이하면 전부, 초과하면 앞 3명 + "외 N명" — `build-archive.py`의 `truncate_artist_for_listing()`) + 관·유형. 작가가 "—"(미기재)인 행은 작가 줄 생략
 - 각 행 → `/archive/{No}` 상세 페이지로 링크
 - 인스타그램 embed.js 사용 안 함 (아카이브 전체에서 미사용 — 사진이 직접 반영된 뒤로 상세 페이지의 임베드도 제거됨)
 
 ### archive/{No}.html - 전시 상세 페이지 (183개)
-- `scripts/build-archive.py`로 생성 (소스: `scripts/archive-data.json` + `scripts/archive_photos.json`)
-- 제목: `No.{No} {전시명} | {기간} | 성수 뎁센드 갤러리 {관}`, H1 = 전시명
-- 정보표(기간/장소/작가·단체/유형) + 대표 사진(1번, `.detail-img` 코너 장식) + 소개 + 사진 갤러리(2번 이후, 3열 그리드) + 인스타그램 원문 링크 + 해당 관 대관 안내 링크 (인스타그램 블록쿼트 임베드는 사진 반영 후 제거)
+- `scripts/build-archive.py`로 생성 (소스: `scripts/archive-data.json` + `scripts/archive_photos.json` + `scripts/archive_texts.json`)
+- 제목: `No.{No} {전시명} | {기간} | 성수 뎁센드 갤러리 {관}`, H1 = 전시명 (전시명은 데이터 그대로, 코드에서 괄호를 더 붙이지 않음)
+- 정보표(기간/장소/작가·단체/유형 — 작가 칸은 몇 명이든 전부 표시, 줄바꿈은 기본 wrap에 맡김) + 대표 사진(1번, `.detail-img` 코너 장식) + 요약(desc) + 전시 소개·작가 노트(`archive_texts.json`에 있는 162건만, H2 제목 + 문단 `<p>`/문단 내 줄바꿈 `<br>`, 원문 그대로 — 없는 21건은 요약만) + 사진 갤러리(2번 이후, 3열 그리드) + 인스타그램 원문 링크 + 해당 관 대관 안내 링크 (인스타그램 블록쿼트 임베드는 사진 반영 후 제거)
+- 메타 설명·JSON-LD description은 항상 짧은 desc 기반 — 전시 소개·작가 노트 원문은 절대 넣지 않음
 - ExhibitionEvent JSON-LD (날짜는 자료에서 확인 가능한 정밀도까지만 파싱 — 불확실한 날짜를 지어내지 않음)
 - 사진: 973장 반영 완료(No당 최대 8장, No.133은 릴스뿐이라 사진 없음 — 텍스트+인스타 링크만). 대표 사진(1번)이 og:image/twitter:image로도 쓰임, 사진 없는 항목은 공통 og:image로 폴백. 모든 `<img>`에 width/height 지정, 대표 사진 제외 `loading="lazy"`
 - 대표 사진(1번, 보통 포스터)이 실제 가로<세로(세로형)면 `.archive-feature-img`에 `portrait` 클래스 추가 → 4:3 크롭 대신 3:4 비율로 전체가 보이게 표시 (build-archive.py가 width/height로 자동 판별, 손으로 지정하지 않음)
@@ -171,7 +174,7 @@
 3. **vercel.json은 `routes` 금지** — `redirects`/`rewrites`/`cleanUrls`만 사용
 4. **가격/연락처 등 반복 정보 수정 시 관련 파일 전부 확인** (위 "대관료" 섹션 참고)
 5. **FAQ 문구 수정 시 화면 텍스트와 JSON-LD를 항상 같이 수정** — `faq.html`(전체 25문항)과 `hall1.html`/`hall2.html`(서브셋)에 같은 문항이 있으면 전부 동일하게
-6. **아카이브 추가/수정은 `scripts/archive-data.json` → `python3 scripts/build-archive.py` 순서로** — `archive/{No}.html`을 직접 손으로 고치지 말 것(다음 빌드 때 덮어써짐). 추가 시 `archive.html` 목록, `sitemap.xml`도 함께 갱신
+6. **아카이브 추가/수정은 `scripts/archive-data.json`(+ 사진/소개문 있으면 `archive_photos.json`/`archive_texts.json`) → `python3 scripts/build-archive.py` 순서로** — `archive/{No}.html`과 `archive.html`의 `<!-- ARCHIVE_ROWS_START/END -->` 사이를 직접 손으로 고치지 말 것(다음 빌드 때 덮어써짐). `sitemap.xml`만 추가 시 직접 갱신
 7. **archive/ 하위 페이지의 로고 등 공유 이미지는 `/images/...` 루트 상대경로 사용** — 다른 최상위 페이지의 `images/...` 상대경로를 그대로 복사하면 깨짐
 8. **문안 임의 변경 금지** — hall1/hall2/FAQ 문구는 운영자가 확정한 내용(`docs/site-upgrade/` 기반, 현재는 삭제됨)이므로 바닥 재질 설명, "연결 공간", "무인 운영" 등 금지 표현을 다시 쓰지 말고, 사실 확인 없이 새 정책(환불 규정, 할인 등)을 지어내지 말 것
 9. **hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션은 `<!-- RECENT_EXHIBITIONS_START/END -->` 마커 사이를 손으로 고치지 말 것** — `python3 scripts/build-archive.py` 실행 시 자동 갱신되며 수동 수정은 다음 빌드 때 덮어써짐
@@ -198,6 +201,13 @@
 - 외부 마켓플레이스(스페이스클라우드 등) 등록 검토 — 경쟁사(레온갤러리) 대비 교차 노출 채널 부재
 - llms.txt 도입 검토 (AI 크롤러 대상 robots.txt 격 신생 표준)
 - 용도별 페이지(예: "졸업전시·단체전 대관") 신설 검토 — 아카이브가 쌓였으니 운영자가 다음 단계로 요청할 예정
+
+## 완료된 작업 (2026-12-21)
+- 아카이브 전시 소개문·작가 노트 162건 반영 — `content/archive-texts` 브랜치(운영자가 인스타그램 본문에서 발췌)를 `scripts/archive_texts.json`(신규)으로 받아, 상세 페이지 요약 아래 H2 섹션(전시 소개 / 작가 노트)으로 추가. 원문 그대로(요약·수정 없음), 문단은 `<p>`, 시처럼 줄바꿈이 중요한 글은 문단 내 `<br>`로 유지. 자료 없는 21건은 기존 요약만 유지. 메타 설명·JSON-LD description에는 원문을 넣지 않고 기존 짧은 desc만 사용
+- 전시명 표기 《》로 사이트 전체 통일(125건) — `archive-data.json`/`archive_photos.json` alt 텍스트 갱신분을 반영. 제목·H1·title·og:title·archive.html 목록·hall1/hall2 "최근 전시" 섹션 전부 데이터에서 그대로 가져오므로 코드 변경 없이 자동 반영(코드에서 괄호를 별도로 붙이는 곳 없음을 확인)
+- `archive.html`의 183개 행을 하드코딩 HTML에서 `build-archive.py` 자동 생성으로 전환(`<!-- ARCHIVE_ROWS_START/END -->` 마커) — 데이터 변경 시 수동 동기화 누락 위험 제거. 각 행에 작가 정보 추가(4명 이하 전부, 초과 시 앞 3명 + "외 N명"), 상세 페이지 정보표는 인원 제한 없이 전체 표시
+- 작가 칸 13건을 인원수 표기("8인", "20여 명" 등)에서 실제 참여 작가 이름으로 교체(`content/archive-texts` 두 번째 커밋) 반영, 최대 19명(No.177)까지 상세 페이지 정보표에서 자연스럽게 줄바꿈되는 것 확인
+- CLAUDE.md에 archive_texts.json/아카이브 자동 생성 범위 확장 반영
 
 ## 완료된 작업 (2026-12-20)
 - `.vercelignore` 추가(CLAUDE.md, scripts/ 배포 제외 — 그동안 공개 URL로 노출되고 있었음)

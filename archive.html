@@ -435,6 +435,8 @@
   .archive-row-period { font-size: 0.72rem; color: var(--mid); }
   .archive-row-title { font-size: 0.9375rem; color: var(--charcoal); font-weight: 400; }
   .archive-row-meta { font-size: 0.72rem; color: var(--mid); text-align: right; }
+  .archive-row-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .archive-row-artist { font-size: 0.72rem; color: var(--mid); font-weight: 300; }
   @media(max-width:700px){
     .archive-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
     .archive-row-meta { text-align: left; }
@@ -486,921 +488,1454 @@
     </div>
 
     <div id="archiveList" class="archive-list">
+<!-- ARCHIVE_ROWS_START -->
       <a class="archive-row" href="/archive/199" data-hall="1관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.12.27–12.30</span>
-        <span class="archive-row-title">《Four Seasons》 (예정)</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Four Seasons》 (예정)</span>
+          <span class="archive-row-artist">송보라</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/198" data-hall="1관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.12.22–12.26</span>
-        <span class="archive-row-title">《뜻은 붓보다 먼저》 (예정)</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《뜻은 붓보다 먼저》 (예정)</span>
+          <span class="archive-row-artist">박이현</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/196" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.12.09–12.13</span>
-        <span class="archive-row-title">〈To do : 만들어 나가기〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《To do : 만들어 나가기》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/195" data-hall="1관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.12.09–12.13</span>
-        <span class="archive-row-title">〈전통의 선 위에 피어난 새로운 시선〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《전통의 선 위에 피어난 새로운 시선》</span>
+          <span class="archive-row-artist">이광주 (민화)</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/193" data-hall="2관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.11.12–11.15</span>
-        <span class="archive-row-title">《돌출하는 신화세계》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《돌출하는 신화세계》</span>
+          <span class="archive-row-artist">강훈</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/192" data-hall="1관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.10.28–11.01</span>
-        <span class="archive-row-title">《SONDER : 한 장면의 사람》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《SONDER : 한 장면의 사람》</span>
+          <span class="archive-row-artist">이동희</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/191" data-hall="1관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.10.22–10.26</span>
-        <span class="archive-row-title">〈Daily Crop: My Tiny Pieces〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Daily Crop: My Tiny Pieces》</span>
+          <span class="archive-row-artist">MEI</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/190" data-hall="2관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.09.28–10.04</span>
-        <span class="archive-row-title">《Nucleus: 유동하는 중심》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Nucleus: 유동하는 중심》</span>
+          <span class="archive-row-artist">이가은</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/189" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.09.17–09.21</span>
-        <span class="archive-row-title">〈FOOTPRINT〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《FOOTPRINT》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/188" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.08</span>
-        <span class="archive-row-title">〈합의되지 않은 전시〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《합의되지 않은 전시》</span>
+          <span class="archive-row-artist">3인</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/187" data-hall="2관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.08.20–08.23</span>
-        <span class="archive-row-title">《내가 동경했던 것들》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《내가 동경했던 것들》</span>
+          <span class="archive-row-artist">나수</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/186" data-hall="2관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.08.17–08.19</span>
-        <span class="archive-row-title">[재조합 가공을 통한 관점]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《재조합 가공을 통한 관점》</span>
+          <span class="archive-row-artist">최민석</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/185" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.08.14–08.16</span>
-        <span class="archive-row-title">《액체근대》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《액체근대》</span>
+          <span class="archive-row-artist">장준혁, 이명민, 한승훈 외 8명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/184" data-hall="1관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.08</span>
-        <span class="archive-row-title">《공차》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《공차》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/183" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.08</span>
-        <span class="archive-row-title">《숨 쉬는 공간, in the Grey》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《숨 쉬는 공간, in the Grey》</span>
+          <span class="archive-row-artist">강혜원, 류혜민, 문이진 외 4명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/182" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.07</span>
-        <span class="archive-row-title">CROSS OVER Vol.62 In Korea</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">CROSS OVER Vol.62 In Korea</span>
+          <span class="archive-row-artist">일본 예술 집단 CROSS OVER</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/181" data-hall="2관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.07.16–07.19</span>
-        <span class="archive-row-title">「13월」</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《13월》</span>
+          <span class="archive-row-artist">츄(chu)</span>
+        </span>
         <span class="archive-row-meta">2관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/180" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.07.01–07.05</span>
-        <span class="archive-row-title">《잔상(殘像)》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《잔상(殘像)》</span>
+          <span class="archive-row-artist">Hohoul, 한혜선, 강배훈 외 2명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/179" data-hall="1관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.06.16–06.25</span>
-        <span class="archive-row-title">〈버리지 못한 것들〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《버리지 못한 것들》</span>
+          <span class="archive-row-artist">hoholu</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/178" data-hall="1관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.06.07–06.15</span>
-        <span class="archive-row-title">RukyMoon 개인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">RukyMoon 개인전</span>
+          <span class="archive-row-artist">RukyMoon</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/177" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.06.01–06.07</span>
-        <span class="archive-row-title">CROSS OVER Vol.61</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">CROSS OVER Vol.61</span>
+          <span class="archive-row-artist">일본 예술 집단 CROSS OVER · happa, Fuji (kari), SAKAI KIE 외 16명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/176" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.05</span>
-        <span class="archive-row-title">《비디오: 다르게 겪는 사건들》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《비디오: 다르게 겪는 사건들》</span>
+          <span class="archive-row-artist">송강효진, 이충현, 예지 린</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/174" data-hall="2관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.05</span>
-        <span class="archive-row-title">《열》 제1회 사진전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《열》 제1회 사진전</span>
+          <span class="archive-row-artist">암튼사진</span>
+        </span>
         <span class="archive-row-meta">2관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/173" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.05</span>
-        <span class="archive-row-title">《Re-Build》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Re-Build》</span>
+          <span class="archive-row-artist">곽동준, 박수진, 새봄</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/172" data-hall="1관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.05</span>
-        <span class="archive-row-title">〈선 — 경계와 연결〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《선 — 경계와 연결》</span>
+          <span class="archive-row-artist">임연수</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/171" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.04.24–04.30</span>
-        <span class="archive-row-title">PEAs fashionstudy 1st Exhibition</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">PEAs fashionstudy 1st Exhibition</span>
+          <span class="archive-row-artist">PEAs fashionstudy</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/169" data-hall="1관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.03</span>
-        <span class="archive-row-title">〈MESSAGE〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《MESSAGE》</span>
+          <span class="archive-row-artist">PIK PIC 사진 모임</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/168" data-hall="2관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.02–03</span>
-        <span class="archive-row-title">〈말이 닿지 않는곳, silent narrative〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《말이 닿지 않는곳, silent narrative》</span>
+          <span class="archive-row-artist">경옥희, 김대웅, 김성완 외 5명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/167" data-hall="1관" data-type="그룹전" data-year="2026">
         <span class="archive-row-period">2026.02.27–03.02</span>
-        <span class="archive-row-title">〈ㅅㅏㄹㅁ〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《ㅅㅏㄹㅁ》</span>
+          <span class="archive-row-artist">이공계 직장인 작가</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/166" data-hall="2관" data-type="대학·동아리전" data-year="2026">
         <span class="archive-row-period">2026.02.24–03.01</span>
-        <span class="archive-row-title">〈POIESIS / TRACE : 흔적〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《POIESIS / TRACE : 흔적》</span>
+          <span class="archive-row-artist">한양대학교 상담심리대학원</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/164" data-hall="2관" data-type="졸업·학위전" data-year="2026">
         <span class="archive-row-period">2026.02.13–02.16</span>
-        <span class="archive-row-title">〈255〉 신진작가 미디어디자인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《255》 신진작가 미디어디자인전</span>
+          <span class="archive-row-artist">안산대학교 영상·광고·게임디자인학과</span>
+        </span>
         <span class="archive-row-meta">2관 · 졸업·학위전</span>
       </a>
       <a class="archive-row" href="/archive/162" data-hall="2관" data-type="대학·동아리전" data-year="2026">
         <span class="archive-row-period">2026.02.02–02.07</span>
-        <span class="archive-row-title">〈기억은 형태를 닮았다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《기억은 형태를 닮았다》</span>
+          <span class="archive-row-artist">세라믹플러스 20기 (수도권 도예 연합동아리)</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/161" data-hall="1관" data-type="대학·동아리전" data-year="2026">
         <span class="archive-row-period">2026.02.01–02.03</span>
-        <span class="archive-row-title">〈코스모스: 각자의 별이 말하는 것들〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《코스모스: 각자의 별이 말하는 것들》</span>
+          <span class="archive-row-artist">홍익대학교 회화과 디지털 일러스트 학회 GRILLS</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/160" data-hall="2관" data-type="사진전" data-year="2026">
         <span class="archive-row-period">2026.01</span>
-        <span class="archive-row-title">〈燦爛〉 Moon Bin Photo Exhibition</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《燦爛》 Moon Bin Photo Exhibition</span>
+          <span class="archive-row-artist">팬 기획</span>
+        </span>
         <span class="archive-row-meta">2관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/159" data-hall="1관" data-type="개인전" data-year="2026">
         <span class="archive-row-period">2026.01.07–01.14</span>
-        <span class="archive-row-title">〈Somascape〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Somascape》</span>
+          <span class="archive-row-artist">장오경</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/158" data-hall="2관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.12.31–2026.01.09</span>
-        <span class="archive-row-title">종이학 독도 전시</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">종이학 독도 전시</span>
+          <span class="archive-row-artist">임원빈</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/157" data-hall="2관" data-type="대학·동아리전" data-year="2025">
         <span class="archive-row-period">2025.12.26–12.29</span>
-        <span class="archive-row-title">[Proust : 시각의 잔향]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Proust : 시각의 잔향》</span>
+          <span class="archive-row-artist">한양대학교 사진동아리 HY-FOCUS 47기</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/156" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.12.06–12.14</span>
-        <span class="archive-row-title">〈그건 우리야〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《그건 우리야》</span>
+          <span class="archive-row-artist">박경아</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/155" data-hall="2관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.11.28–12.01</span>
-        <span class="archive-row-title">〈사실(私室) : 개인의 방〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《사실(私室) : 개인의 방》</span>
+          <span class="archive-row-artist">박휘노</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/154" data-hall="1관" data-type="2인전" data-year="2025">
         <span class="archive-row-period">2025.11.26–11.30</span>
-        <span class="archive-row-title">〈Pixel Paper Story Frame〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Pixel Paper Story Frame》</span>
+          <span class="archive-row-artist">이효재, 구정민</span>
+        </span>
         <span class="archive-row-meta">1관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/153" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.11.08–11.12</span>
-        <span class="archive-row-title">정연우 개인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">정연우 개인전</span>
+          <span class="archive-row-artist">정연우</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/152" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.10.25–10.29</span>
-        <span class="archive-row-title">숲과 나무</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《숲과 나무》</span>
+          <span class="archive-row-artist">김다원</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/151" data-hall="2관" data-type="2인전" data-year="2025">
         <span class="archive-row-period">2025.10.10–10.12</span>
-        <span class="archive-row-title">류형래·이승표 2인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">류형래·이승표 2인전</span>
+          <span class="archive-row-artist">류형래, 이승표</span>
+        </span>
         <span class="archive-row-meta">2관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/150" data-hall="2관" data-type="대학·동아리전" data-year="2025">
         <span class="archive-row-period">2025.09.15–09.21</span>
-        <span class="archive-row-title">〈uNsuperficial〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《uNsuperficial》</span>
+          <span class="archive-row-artist">이화여자대학교 동양화 전시동아리 동동주</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/149" data-hall="1관" data-type="대학·동아리전" data-year="2025">
         <span class="archive-row-period">2025.09</span>
-        <span class="archive-row-title">〈이곳에 무언가가〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《이곳에 무언가가》</span>
+          <span class="archive-row-artist">서울과학기술대학교 시 학회 끌림</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/148" data-hall="2관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.09.05–09.11</span>
-        <span class="archive-row-title">〈MORPH〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《MORPH》</span>
+          <span class="archive-row-artist">김세하</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/147" data-hall="1관" data-type="2인전" data-year="2025">
         <span class="archive-row-period">2025.08.27–08.31</span>
-        <span class="archive-row-title">《개장수》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《개장수》</span>
+          <span class="archive-row-artist">정윤호, 류현석</span>
+        </span>
         <span class="archive-row-meta">1관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/146" data-hall="2관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.08.27–08.31</span>
-        <span class="archive-row-title">《선형 점》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《선형 점》</span>
+          <span class="archive-row-artist">나상호</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/145" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.08.21–08.25</span>
-        <span class="archive-row-title">《무형》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《무형》</span>
+          <span class="archive-row-artist">황현서</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/144" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.08.18–08.24</span>
-        <span class="archive-row-title">《ARCHIVE: RE》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《ARCHIVE: RE》</span>
+          <span class="archive-row-artist">성신여자대학교 미술학부 23학번 · 김하늘, 문서영, 박유영 외 7명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/143" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.08.16–08.19</span>
-        <span class="archive-row-title">〈떠난 이를 향한 사유〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《떠난 이를 향한 사유》</span>
+          <span class="archive-row-artist">이지원</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/142" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.08</span>
-        <span class="archive-row-title">〈소소(小少)〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《소소(小少)》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/141" data-hall="1관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.08.08–08.10</span>
-        <span class="archive-row-title">[INTERSECTION]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《INTERSECTION》</span>
+          <span class="archive-row-artist">뉴욕 기반 작가 3인</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/140" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.07–08</span>
-        <span class="archive-row-title">≪어느 독부의 초상≫</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《어느 독부의 초상》</span>
+          <span class="archive-row-artist">Mii (초대 tae)</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/139" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.07</span>
-        <span class="archive-row-title">《불가사리》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《불가사리》</span>
+          <span class="archive-row-artist">핵심</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/138" data-hall="1관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.07</span>
-        <span class="archive-row-title">〈Family Exhibition, 사랑 그리고 감사〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Family Exhibition, 사랑 그리고 감사》</span>
+          <span class="archive-row-artist">정미랑 가족</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/137" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.07.05–07.13</span>
-        <span class="archive-row-title">〈Mass start〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Mass start》</span>
+          <span class="archive-row-artist">전국몽상가협회 (25인)</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/136" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.06.30–07.01</span>
-        <span class="archive-row-title">보통의 순간</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《보통의 순간》</span>
+          <span class="archive-row-artist">조필립</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/135" data-hall="1관" data-type="대학·동아리전" data-year="2025">
         <span class="archive-row-period">2025.06</span>
-        <span class="archive-row-title">&#x27;녹음;綠陰&#x27; 익명 문학 전시</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《녹음;綠陰》 익명 문학 전시</span>
+          <span class="archive-row-artist">국민대학교 국문학과 중심 21인</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/134" data-hall="2관" data-type="졸업·학위전" data-year="2025">
         <span class="archive-row-period">2025.06.11–06.16</span>
-        <span class="archive-row-title">&#x27;N번째 삶&#x27; 졸업전시</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《N번째 삶》 졸업전시</span>
+          <span class="archive-row-artist">경희대학교 주거환경학과</span>
+        </span>
         <span class="archive-row-meta">2관 · 졸업·학위전</span>
       </a>
       <a class="archive-row" href="/archive/133" data-hall="2관" data-type="공연" data-year="2025">
         <span class="archive-row-period">2025.06.09</span>
-        <span class="archive-row-title">QUANTUM JUMP 〈CHRONOSTASIS〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">QUANTUM JUMP 《CHRONOSTASIS》</span>
+          <span class="archive-row-artist">한국예술종합학교 무용원</span>
+        </span>
         <span class="archive-row-meta">2관 · 공연</span>
       </a>
       <a class="archive-row" href="/archive/132" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.06.01–06.05</span>
-        <span class="archive-row-title">3D Textured Art</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《3D Textured Art》</span>
+          <span class="archive-row-artist">변우연 (스튜디오 언폴드)</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/131" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.05.31–06.04</span>
-        <span class="archive-row-title">〈체 體〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《체 體》</span>
+          <span class="archive-row-artist">김도윤, 박준혁, 성기준, 오가원</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/130" data-hall="2관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.03.31–04.13</span>
-        <span class="archive-row-title">〈Home is where the heART〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Home is where the heART》</span>
+          <span class="archive-row-artist">유예나</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/129" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.03</span>
-        <span class="archive-row-title">[하고 싶은 거 했다]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《하고 싶은 거 했다》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/128" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.02.26–03.04</span>
-        <span class="archive-row-title">〈추동推動〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《추동推動》</span>
+          <span class="archive-row-artist">문화예술도전집단 개화</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/127" data-hall="1관" data-type="사진전" data-year="2025">
         <span class="archive-row-period">2025.02</span>
-        <span class="archive-row-title">일상, 여행, 107호</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《일상, 여행, 107호》</span>
+          <span class="archive-row-artist">서경원</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/126" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.02 (~02.24)</span>
-        <span class="archive-row-title">〈붓끝에서 피어나는 꿈〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《붓끝에서 피어나는 꿈》</span>
+          <span class="archive-row-artist">글자랑 서예교육연구소</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/125" data-hall="1관" data-type="사진전" data-year="2025">
         <span class="archive-row-period">2025.02.03–</span>
-        <span class="archive-row-title">[아네모이아 ANEMOIA]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《아네모이아 ANEMOIA》</span>
+          <span class="archive-row-artist">TEAM SANBO</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/124" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.01–02</span>
-        <span class="archive-row-title">〈in &amp; out〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《in &amp; out》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/123" data-hall="1관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.01</span>
-        <span class="archive-row-title">[Ready, Set, LIFE!]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Ready, Set, LIFE!》</span>
+          <span class="archive-row-artist">TEAM DEPT.</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/122" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.01.17–01.19</span>
-        <span class="archive-row-title">〈별빛 아래 꿈꾸는 아이들〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《별빛 아래 꿈꾸는 아이들》</span>
+          <span class="archive-row-artist">별하미술</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/121" data-hall="1관" data-type="개인전" data-year="2025">
         <span class="archive-row-period">2025.01.10–01.13</span>
-        <span class="archive-row-title">소마의 글과 그림</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《소마의 글과 그림》</span>
+          <span class="archive-row-artist">소마</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/120" data-hall="2관" data-type="그룹전" data-year="2025">
         <span class="archive-row-period">2025.01</span>
-        <span class="archive-row-title">《취향의 결정》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《취향의 결정》</span>
+          <span class="archive-row-artist">청년예술매거진 dear.A</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/119" data-hall="1관" data-type="대학·동아리전" data-year="2025">
         <span class="archive-row-period">2025.01</span>
-        <span class="archive-row-title">〈정어리 대가리도 믿기 나름이다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《정어리 대가리도 믿기 나름이다》</span>
+          <span class="archive-row-artist">단국대학교 도예학과</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/118" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.12</span>
-        <span class="archive-row-title">〈페르소나〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《페르소나》</span>
+          <span class="archive-row-artist">이드</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/117" data-hall="1관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.12.27–12.30</span>
-        <span class="archive-row-title">〈wonder〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《wonder》</span>
+          <span class="archive-row-artist">홍익대학교 금속 HIMAD MAP</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/116" data-hall="2관" data-type="사진전" data-year="2024">
         <span class="archive-row-period">2024.11</span>
-        <span class="archive-row-title">〈아주 4적인 이야기〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《아주 4적인 이야기》</span>
+          <span class="archive-row-artist">스냅 작가 4인</span>
+        </span>
         <span class="archive-row-meta">2관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/115" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.11</span>
-        <span class="archive-row-title">〈Turning Point〉 제2회 컨퍼런스 전시</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Turning Point》 제2회 컨퍼런스 전시</span>
+          <span class="archive-row-artist">예술공학 팀</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/114" data-hall="1관" data-type="팝업·마켓" data-year="2024">
         <span class="archive-row-period">2024.11.10</span>
-        <span class="archive-row-title">도자기 팝업</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">도자기 팝업</span>
+          <span class="archive-row-artist">마투루</span>
+        </span>
         <span class="archive-row-meta">1관 · 팝업·마켓</span>
       </a>
       <a class="archive-row" href="/archive/113" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.11</span>
-        <span class="archive-row-title">《바디랭귀지: 너머의 감각》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《바디랭귀지: 너머의 감각》</span>
+          <span class="archive-row-artist">암실</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/112" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.10.31–11.04</span>
-        <span class="archive-row-title">〈반쪽발자국〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《반쪽발자국》</span>
+          <span class="archive-row-artist">권나영, 김수현, 주민정, 최민지</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/110" data-hall="2관" data-type="졸업·학위전" data-year="2024">
         <span class="archive-row-period">2024.10.28–10.30</span>
-        <span class="archive-row-title">〈돌 속의 숨결〉 박사학위청구전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《돌 속의 숨결》 박사학위청구전</span>
+          <span class="archive-row-artist">윤충민</span>
+        </span>
         <span class="archive-row-meta">2관 · 졸업·학위전</span>
       </a>
       <a class="archive-row" href="/archive/109" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.10.24–10.27</span>
-        <span class="archive-row-title">〈Vive Hawaii〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Vive Hawaii》</span>
+          <span class="archive-row-artist">그리니숙</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/108" data-hall="2관" data-type="2인전" data-year="2024">
         <span class="archive-row-period">2024.10.23–10.27</span>
-        <span class="archive-row-title">〈手紙 편지〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《手紙 편지》</span>
+          <span class="archive-row-artist">김혜령, 오민수</span>
+        </span>
         <span class="archive-row-meta">2관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/107" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.10.12–10.16</span>
-        <span class="archive-row-title">〈속, 보이다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《속, 보이다》</span>
+          <span class="archive-row-artist">후즈아트 9기 Aesthet</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/106" data-hall="2관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.10.01–10.05</span>
-        <span class="archive-row-title">〈무더기 같이 선 물들〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《무더기 같이 선 물들》</span>
+          <span class="archive-row-artist">이샬롯</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/105" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.09.25–09.29</span>
-        <span class="archive-row-title">〈RAW〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《RAW》</span>
+          <span class="archive-row-artist">5인</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/104" data-hall="1관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.09.24–09.30</span>
-        <span class="archive-row-title">[No Graduation: 가장 사적인 졸업식]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《No Graduation: 가장 사적인 졸업식》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/103" data-hall="2관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.09.16–09.18</span>
-        <span class="archive-row-title">〈달항아리, 컬러를 만나다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《달항아리, 컬러를 만나다》</span>
+          <span class="archive-row-artist">강경화</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/102" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.09</span>
-        <span class="archive-row-title">FIT : furniture to sit on</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《FIT : furniture to sit on》</span>
+          <span class="archive-row-artist">국민대학교 공간디자인학과 3학년 (15인)</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/101" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.09</span>
-        <span class="archive-row-title">프레디 머큐리 팬아트전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">프레디 머큐리 팬아트전</span>
+          <span class="archive-row-artist">징작가</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/100" data-hall="2관" data-type="졸업·학위전" data-year="2024">
         <span class="archive-row-period">2024.08.29–09.03</span>
-        <span class="archive-row-title">《Bucket Line》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Bucket Line》</span>
+          <span class="archive-row-artist">현대미술학과 대학원</span>
+        </span>
         <span class="archive-row-meta">2관 · 졸업·학위전</span>
       </a>
       <a class="archive-row" href="/archive/99" data-hall="1관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.08</span>
-        <span class="archive-row-title">〈시간을 구르는 엉덩이〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《시간을 구르는 엉덩이》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/98" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.08</span>
-        <span class="archive-row-title">〈faded memories〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《faded memories》</span>
+          <span class="archive-row-artist">강다희</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/97" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.08</span>
-        <span class="archive-row-title">업사이클링 의류 전시</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">업사이클링 의류 전시</span>
+          <span class="archive-row-artist">청년 기획팀</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/96" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.08</span>
-        <span class="archive-row-title">[PROJECT 01 Gray-Scale : MEMORY]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《PROJECT 01 Gray-Scale : MEMORY》</span>
+          <span class="archive-row-artist">MODE</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/95" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.08.15–08.19</span>
-        <span class="archive-row-title">〈안괜찮아〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《안괜찮아》</span>
+          <span class="archive-row-artist">안효</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/94" data-hall="1관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.08.12–08.13</span>
-        <span class="archive-row-title">It seems like [ ? ]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《It seems like [ ? ]》</span>
+          <span class="archive-row-artist">단국대학교 금속·섬유공예과 · 요천택, 이연주, 이진채, 조서빈</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/93" data-hall="1관" data-type="2인전" data-year="2024">
         <span class="archive-row-period">2024.08.08–08.11</span>
-        <span class="archive-row-title">〈일요일의 화가들〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《일요일의 화가들》</span>
+          <span class="archive-row-artist">정경진, 이권민</span>
+        </span>
         <span class="archive-row-meta">1관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/92" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.08.01–08.04</span>
-        <span class="archive-row-title">〈무명의 색〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《무명의 색》</span>
+          <span class="archive-row-artist">최수영</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/91" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.07</span>
-        <span class="archive-row-title">〈Poor Unfortunate Souls〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Poor Unfortunate Souls》</span>
+          <span class="archive-row-artist">이지원</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/90" data-hall="2관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.07</span>
-        <span class="archive-row-title">〈Q-IEW PRESENT〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Q-IEW PRESENT》</span>
+          <span class="archive-row-artist">심우석</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/89" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.07.20–07.26</span>
-        <span class="archive-row-title">〈나는 당신이다, 당신은 내가 아니다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《나는 당신이다, 당신은 내가 아니다》</span>
+          <span class="archive-row-artist">연말</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/88" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.07.17–07.22</span>
-        <span class="archive-row-title">〈성수역칠번출구〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《성수역칠번출구》</span>
+          <span class="archive-row-artist">7인</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/87" data-hall="1관" data-type="사진전" data-year="2024">
         <span class="archive-row-period">2024.07</span>
-        <span class="archive-row-title">여름 사진전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">여름 사진전</span>
+          <span class="archive-row-artist">터피, 오디너리, 발자국</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/86" data-hall="1관" data-type="사진전" data-year="2024">
         <span class="archive-row-period">2024.06–07</span>
-        <span class="archive-row-title">〈ANEMONE〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《ANEMONE》</span>
+          <span class="archive-row-artist">2인</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/85" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.06.25–07.01</span>
-        <span class="archive-row-title">〈별무리〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《별무리》</span>
+          <span class="archive-row-artist">김규원, 김현정, 서예진</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/84" data-hall="1관" data-type="졸업·학위전" data-year="2024">
         <span class="archive-row-period">2024.06.25–06.30</span>
-        <span class="archive-row-title">〈Decalcomanie〉 석사학위 청구전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Decalcomanie》 석사학위 청구전</span>
+          <span class="archive-row-artist">임재현 (건국대학교 대학원)</span>
+        </span>
         <span class="archive-row-meta">1관 · 졸업·학위전</span>
       </a>
       <a class="archive-row" href="/archive/83" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.06.18–06.23</span>
-        <span class="archive-row-title">〈너가 원한다는걸 아무에게 말하지 마아〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《너가 원한다는걸 아무에게 말하지 마아》</span>
+          <span class="archive-row-artist">레아인</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/82" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.06</span>
-        <span class="archive-row-title">하늘, 식물, 자연광</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《하늘, 식물, 자연광》</span>
+          <span class="archive-row-artist">HB</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/81" data-hall="1관" data-type="사진전" data-year="2024">
         <span class="archive-row-period">2024.06.01–06.05</span>
-        <span class="archive-row-title">〈표류의 단상〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《표류의 단상》</span>
+          <span class="archive-row-artist">이진혁</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/80" data-hall="2관" data-type="사진전" data-year="2024">
         <span class="archive-row-period">2024.05.24–05.30</span>
-        <span class="archive-row-title">〈날것들〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《날것들》</span>
+          <span class="archive-row-artist">고집</span>
+        </span>
         <span class="archive-row-meta">2관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/79" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.05.06–05.12</span>
-        <span class="archive-row-title">〈또다른 나를 켜다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《또다른 나를 켜다》</span>
+          <span class="archive-row-artist">11인</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/78" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.03.29–04.01</span>
-        <span class="archive-row-title">[RGB = ? - 원색적 감정의 파장]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《RGB = ? - 원색적 감정의 파장》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/77" data-hall="1관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.03.29–03.31</span>
-        <span class="archive-row-title">〈전도예무한육면각체〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《전도예무한육면각체》</span>
+          <span class="archive-row-artist">전도예</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/76" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.03</span>
-        <span class="archive-row-title">[쉼, 나는 이렇게 쉰다.] 가구·오브제전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《쉼, 나는 이렇게 쉰다.》 가구·오브제전</span>
+          <span class="archive-row-artist">건국대·과기대·국민대·명지대·홍익대 (17인)</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/74" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.03</span>
-        <span class="archive-row-title">〈무지〉 제1회 단체전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《무지》 제1회 단체전</span>
+          <span class="archive-row-artist">국민대학교 회화과 소모임 미메시스 (15인)</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/73" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.02</span>
-        <span class="archive-row-title">[충돌 몽타주: 그 접촉이 암시하는 것]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《충돌 몽타주: 그 접촉이 암시하는 것》</span>
+          <span class="archive-row-artist">건국대·국민대·홍익대 연합</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/72" data-hall="1관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.02</span>
-        <span class="archive-row-title">〈Emotion Wave〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Emotion Wave》</span>
+          <span class="archive-row-artist">공감전이</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/71" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.02</span>
-        <span class="archive-row-title">〈불완전한 꿈의 연구소〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《불완전한 꿈의 연구소》</span>
+          <span class="archive-row-artist">Odd room crew 디자인 연합</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/70" data-hall="2관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.02.08–02.12</span>
-        <span class="archive-row-title">〈플라스틱 플라워〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《플라스틱 플라워》</span>
+          <span class="archive-row-artist">서정미</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/69" data-hall="1관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.02.01–02.04</span>
-        <span class="archive-row-title">〈구구절전〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《구구절전》</span>
+          <span class="archive-row-artist">99_exhibition (미술교사)</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/68" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.01.31–02.04</span>
-        <span class="archive-row-title">〈Through moving〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Through moving》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/67" data-hall="2관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.01.29–01.30</span>
-        <span class="archive-row-title">[차정은의 꿈 저장소]</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《차정은의 꿈 저장소》</span>
+          <span class="archive-row-artist">차정은</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/66" data-hall="1관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.01</span>
-        <span class="archive-row-title">《Media Procrustes》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Media Procrustes》</span>
+          <span class="archive-row-artist">찬, WOON, 클로버</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/65" data-hall="1관" data-type="2인전" data-year="2024">
         <span class="archive-row-period">2024.01.18–</span>
-        <span class="archive-row-title">〈빌려온 조각〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《빌려온 조각》</span>
+          <span class="archive-row-artist">이지은, unamed</span>
+        </span>
         <span class="archive-row-meta">1관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/64" data-hall="2관" data-type="개인전" data-year="2024">
         <span class="archive-row-period">2024.01</span>
-        <span class="archive-row-title">《신인류, 새로워진 사람들》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《신인류, 새로워진 사람들》</span>
+          <span class="archive-row-artist">홍현우</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/63" data-hall="1관" data-type="2인전" data-year="2024">
         <span class="archive-row-period">2024.01</span>
-        <span class="archive-row-title">{{PHAGE GARDEN}}</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《PHAGE GARDEN》</span>
+          <span class="archive-row-artist">여수룬, 최은경</span>
+        </span>
         <span class="archive-row-meta">1관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/62" data-hall="2관" data-type="그룹전" data-year="2024">
         <span class="archive-row-period">2024.01</span>
-        <span class="archive-row-title">《한편으로는》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《한편으로는》</span>
+          <span class="archive-row-artist">오재민, 김연아, 백승지 외 11명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/61" data-hall="2관" data-type="대학·동아리전" data-year="2024">
         <span class="archive-row-period">2024.01.03–01.08</span>
-        <span class="archive-row-title">《작당모의》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《작당모의》</span>
+          <span class="archive-row-artist">한성대학교 동·서양화</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/60" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.12.26–12.30</span>
-        <span class="archive-row-title">〈공,0,空〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《공,0,空》</span>
+          <span class="archive-row-artist">김태현, 박정수, 박은수 외 4명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/59" data-hall="2관" data-type="사진전" data-year="2023">
         <span class="archive-row-period">2023.12.19–12.25</span>
-        <span class="archive-row-title">〈02 - ( )〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《02 - ( )》</span>
+          <span class="archive-row-artist">신사회</span>
+        </span>
         <span class="archive-row-meta">2관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/58" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.12.12–12.18</span>
-        <span class="archive-row-title">〈Packaging Migration〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Packaging Migration》</span>
+          <span class="archive-row-artist">김도빈</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/55" data-hall="2관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.12</span>
-        <span class="archive-row-title">《몽리_꿈을 꾸는 동안, 이득을 취하다》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《몽리_꿈을 꾸는 동안, 이득을 취하다》</span>
+          <span class="archive-row-artist">덕성여자대학교 동양화과 21학번 · 기윤지, 강예빈, 강예순 외 7명</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/54" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.11.30–</span>
-        <span class="archive-row-title">《내가 죽은 후에 대홍수》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《내가 죽은 후에 대홍수》</span>
+          <span class="archive-row-artist">홍가애</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/53" data-hall="1관" data-type="팝업·마켓" data-year="2023">
         <span class="archive-row-period">2023.11.28–11.30</span>
-        <span class="archive-row-title">More With Twizzley 팝업스토어</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《More With Twizzley》 팝업스토어</span>
+          <span class="archive-row-artist">Twizzley</span>
+        </span>
         <span class="archive-row-meta">1관 · 팝업·마켓</span>
       </a>
       <a class="archive-row" href="/archive/52" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.11.18–11.26</span>
-        <span class="archive-row-title">〈熒 : 형〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《熒 : 형》</span>
+          <span class="archive-row-artist">이재형</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/51" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.11.10–11.14</span>
-        <span class="archive-row-title">〈Greetings from Aro〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Greetings from Aro》</span>
+          <span class="archive-row-artist">양재연</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/50" data-hall="2관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.11.08–11.12</span>
-        <span class="archive-row-title">〈under the image〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《under the image》</span>
+          <span class="archive-row-artist">류류한</span>
+        </span>
         <span class="archive-row-meta">2관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/49" data-hall="2관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.11.03–11.05</span>
-        <span class="archive-row-title">&#x27;시선&#x27; 정기전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《시선》 정기전</span>
+          <span class="archive-row-artist">광운대학교 광운아마사진반 KAPA (21인)</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/48" data-hall="1관" data-type="팝업·마켓" data-year="2023">
         <span class="archive-row-period">2023.10.27–10.29</span>
-        <span class="archive-row-title">0409net VINTAGE STORE</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">0409net VINTAGE STORE</span>
+          <span class="archive-row-artist">0409net</span>
+        </span>
         <span class="archive-row-meta">1관 · 팝업·마켓</span>
       </a>
       <a class="archive-row" href="/archive/47" data-hall="2관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.10.24–</span>
-        <span class="archive-row-title">〈하늘과 땅, 그 사이 사람 : 천지인〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《하늘과 땅, 그 사이 사람 : 천지인》</span>
+          <span class="archive-row-artist">대학혁신지원사업 선정작</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/46" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.10.20–</span>
-        <span class="archive-row-title">《Retreat HAUS》 Art &amp; Design</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Retreat HAUS》 Art &amp; Design</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/45" data-hall="1관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.10</span>
-        <span class="archive-row-title">《Infinite possibilities》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Infinite possibilities》</span>
+          <span class="archive-row-artist">한성대학교 디자인아트교육원 CLO동아리</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/44" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.09.20–</span>
-        <span class="archive-row-title">《불은 불을 태우지 않는다》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《불은 불을 태우지 않는다》</span>
+          <span class="archive-row-artist">이상호, 권수연, 정희윤 외 4명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/41" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.09 (~09.09)</span>
-        <span class="archive-row-title">《Hello, World!》 AI 체험형 전시</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Hello, World!》 AI 체험형 전시</span>
+          <span class="archive-row-artist">박상정, 조유빈, 박소연, 김기영</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/40" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.08.27–09.02</span>
-        <span class="archive-row-title">IN;SPIRE</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《IN;SPIRE》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/39" data-hall="2관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.08.29–09.03</span>
-        <span class="archive-row-title">《리미트 샷시가 0으로 갈 때》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《리미트 샷시가 0으로 갈 때》</span>
+          <span class="archive-row-artist">서울대학교 미술대학 전시동아리 샷시</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/38" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.08 (9일)</span>
-        <span class="archive-row-title">〈아까비 Archi(ve)-B〉 그래픽 포스터전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《아까비 Archi(ve)-B》 그래픽 포스터전</span>
+          <span class="archive-row-artist">송영웅, 이한글, 이정인 외 6명</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/37" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.08.18–08.22</span>
-        <span class="archive-row-title">〈흐름 : 그 어딘가〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《흐름 : 그 어딘가》</span>
+          <span class="archive-row-artist">MARE;마레 (9인)</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/36" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.08</span>
-        <span class="archive-row-title">도세르 제1회 기획전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">도세르 제1회 기획전</span>
+          <span class="archive-row-artist">도세르</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/35" data-hall="2관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.08.11–08.15</span>
-        <span class="archive-row-title">【세계가 대충 망한 뒤】</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《세계가 대충 망한 뒤》</span>
+          <span class="archive-row-artist">국민대학교 미술학부 회화전공</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/34" data-hall="2관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.08.03–08.09</span>
-        <span class="archive-row-title">《FINE DINING, 눈으로 하는 식사》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《FINE DINING, 눈으로 하는 식사》</span>
+          <span class="archive-row-artist">경희대학교 도예학과</span>
+        </span>
         <span class="archive-row-meta">2관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/33" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.08.01–08.05</span>
-        <span class="archive-row-title">《공존(共存)》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《공존(共存)》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/32" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.07.25–07.29</span>
-        <span class="archive-row-title">《우리의 모든 감정들》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《우리의 모든 감정들》</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/30" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.07.17–07.21</span>
-        <span class="archive-row-title">《기억의 파편을 연결하다》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《기억의 파편을 연결하다》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/29" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.07.13–07.16</span>
-        <span class="archive-row-title">〈낙화유수: 어지러운 봄, 맞이할 여름〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《낙화유수: 어지러운 봄, 맞이할 여름》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/28" data-hall="2관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.06–07</span>
-        <span class="archive-row-title">《MOMENT》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《MOMENT》</span>
+          <span class="archive-row-artist">MUP (김귤이, 김인혜, 임주언)</span>
+        </span>
         <span class="archive-row-meta">2관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/27" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.06.26–06.30</span>
-        <span class="archive-row-title">◑ 야간 점프 ◐</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《야간 점프》</span>
+          <span class="archive-row-artist">함주연</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/23" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.06.03–06.06</span>
-        <span class="archive-row-title">《다시, 봄》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《다시, 봄》</span>
+          <span class="archive-row-artist">화실 봄</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/22" data-hall="1관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.05.19–05.22</span>
-        <span class="archive-row-title">〈빛, 나는〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《빛, 나는》</span>
+          <span class="archive-row-artist">한국외국어대학교 글로벌캠퍼스 순수미술동아리 하얀공간</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/21" data-hall="1관" data-type="팝업·마켓" data-year="2023">
         <span class="archive-row-period">2023.05</span>
-        <span class="archive-row-title">《COTTONBLUE So far》 데님 업사이클 팝업</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《COTTONBLUE So far》 데님 업사이클 팝업</span>
+          <span class="archive-row-artist">COTTONBLUE</span>
+        </span>
         <span class="archive-row-meta">1관 · 팝업·마켓</span>
       </a>
       <a class="archive-row" href="/archive/20" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.04.25–04.30</span>
-        <span class="archive-row-title">《더하기와 빼기 그리고 빼기와 더하기》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《더하기와 빼기 그리고 빼기와 더하기》</span>
+          <span class="archive-row-artist">김영은</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/19" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.03.31–04.04</span>
-        <span class="archive-row-title">〈삼토끼전〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《삼토끼전》</span>
+          <span class="archive-row-artist">김민기, 임채림, 하인용</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/18" data-hall="1관" data-type="팝업·마켓" data-year="2023">
         <span class="archive-row-period">2023.03 (6일)</span>
-        <span class="archive-row-title">하나미즈키 입체 퀼트 전시·클래스</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">하나미즈키 입체 퀼트 전시·클래스</span>
+          <span class="archive-row-artist">하나미즈키</span>
+        </span>
         <span class="archive-row-meta">1관 · 팝업·마켓</span>
       </a>
       <a class="archive-row" href="/archive/17" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.03.20–03.22</span>
-        <span class="archive-row-title">〈Behind the veil〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Behind the veil》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/16" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.03.16–03.19</span>
-        <span class="archive-row-title">[Archive Silhum] Project 00</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《Archive Silhum Project 00》</span>
+          <span class="archive-row-artist">Archive Silhum</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/15" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.03.06–03.08</span>
-        <span class="archive-row-title">〈삶의 양면성에 대하여〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《삶의 양면성에 대하여》</span>
+          <span class="archive-row-artist">조선화</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/14" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.02.27–03.05</span>
-        <span class="archive-row-title">《UNIVERSAL BUT UNIQUE》</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《UNIVERSAL BUT UNIQUE》</span>
+          <span class="archive-row-artist">alcseoul</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/13" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.02.22–02.26</span>
-        <span class="archive-row-title">〈A SEASON IN TRAP〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《A SEASON IN TRAP》</span>
+          <span class="archive-row-artist">? (패션)</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/12" data-hall="1관" data-type="대학·동아리전" data-year="2023">
         <span class="archive-row-period">2023.02</span>
-        <span class="archive-row-title">〈용량초과〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《용량초과》</span>
+          <span class="archive-row-artist">연합 광고동아리 애드레날린</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/11" data-hall="1관" data-type="그룹전" data-year="2023">
         <span class="archive-row-period">2023.02</span>
-        <span class="archive-row-title">〈언어배달부 : 언어를 배달합니다〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《언어배달부 : 언어를 배달합니다》</span>
+        </span>
         <span class="archive-row-meta">1관 · 그룹전</span>
       </a>
       <a class="archive-row" href="/archive/10" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.02.02–02.05</span>
-        <span class="archive-row-title">〈승화〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《승화》</span>
+          <span class="archive-row-artist">송윤지</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/9" data-hall="1관" data-type="개인전" data-year="2023">
         <span class="archive-row-period">2023.01.15–01.20</span>
-        <span class="archive-row-title">이또킹 개인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">이또킹 개인전</span>
+          <span class="archive-row-artist">이또킹</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/8" data-hall="1관" data-type="팝업·마켓" data-year="2022">
         <span class="archive-row-period">2022.12</span>
-        <span class="archive-row-title">〈순환〉 Second-hand Flea Market</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《순환》 Second-hand Flea Market</span>
+          <span class="archive-row-artist">SNS 인플루언서 연합</span>
+        </span>
         <span class="archive-row-meta">1관 · 팝업·마켓</span>
       </a>
       <a class="archive-row" href="/archive/7" data-hall="1관" data-type="사진전" data-year="2022">
         <span class="archive-row-period">2022.12.25–12.29</span>
-        <span class="archive-row-title">〈시선, Line of Sight〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《시선, Line of Sight》</span>
+          <span class="archive-row-artist">PADO</span>
+        </span>
         <span class="archive-row-meta">1관 · 사진전</span>
       </a>
       <a class="archive-row" href="/archive/6" data-hall="1관" data-type="2인전" data-year="2022">
         <span class="archive-row-period">2022.12.19–12.23</span>
-        <span class="archive-row-title">〈꿈의 13월〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《꿈의 13월》</span>
+          <span class="archive-row-artist">한희진, 안하람</span>
+        </span>
         <span class="archive-row-meta">1관 · 2인전</span>
       </a>
       <a class="archive-row" href="/archive/5" data-hall="1관" data-type="개인전" data-year="2022">
         <span class="archive-row-period">2022.12.14–12.18</span>
-        <span class="archive-row-title">〈동심〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《동심》</span>
+          <span class="archive-row-artist">석정민</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/4" data-hall="1관" data-type="대학·동아리전" data-year="2022">
         <span class="archive-row-period">2022.12.01–12.06</span>
-        <span class="archive-row-title">〈소음〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《소음》</span>
+          <span class="archive-row-artist">덕성여자대학교 텍스타일</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
       <a class="archive-row" href="/archive/3" data-hall="1관" data-type="개인전" data-year="2022">
         <span class="archive-row-period">2022.11.27–11.30</span>
-        <span class="archive-row-title">김성호 첫 개인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">김성호 첫 개인전</span>
+          <span class="archive-row-artist">김성호</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/2" data-hall="1관" data-type="개인전" data-year="2022">
         <span class="archive-row-period">2022.11 (~11.25)</span>
-        <span class="archive-row-title">양지나 첫 개인전</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">양지나 첫 개인전</span>
+          <span class="archive-row-artist">양지나</span>
+        </span>
         <span class="archive-row-meta">1관 · 개인전</span>
       </a>
       <a class="archive-row" href="/archive/1" data-hall="1관" data-type="대학·동아리전" data-year="2022">
         <span class="archive-row-period">2022.11.18–11.20</span>
-        <span class="archive-row-title">2022 암실 정기 사진전 〈암실 플레이리스트〉</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">2022 암실 정기 사진전 《암실 플레이리스트》</span>
+          <span class="archive-row-artist">국민대학교 사진동아리 암실</span>
+        </span>
         <span class="archive-row-meta">1관 · 대학·동아리전</span>
       </a>
+<!-- ARCHIVE_ROWS_END -->
     </div>
     <p id="archiveEmpty" style="display:none;text-align:center;color:var(--mid);font-size:0.9375rem;padding:40px 0;">해당하는 전시 기록이 없습니다.</p>
   </div>
