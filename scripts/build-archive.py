@@ -150,7 +150,7 @@ def build_text_sections(no):
 
 
 def insta_url(code):
-    if code.startswith("reel/"):
+    if code.startswith("reel/") or code.startswith("share/"):
         return f"https://www.instagram.com/{code}/"
     return f"https://www.instagram.com/p/{code}/"
 
