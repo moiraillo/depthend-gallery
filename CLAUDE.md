@@ -24,6 +24,7 @@
 │   ├── archive-data.json   - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개). 전시명 괄호는 《》로 통일(2026-12-21)
 │   ├── archive_photos.json - 전시별 사진 경로·대체 텍스트 (No를 키로, photos[].src/alt — src는 /images/archive/{No}/{n}.jpg 루트 상대경로)
 │   ├── archive_texts.json  - 전시 소개문·작가 노트 166건(No를 키로, [{label, text}] — 185건 중 19건은 자료 없어 제외, 인스타그램 본문에서 그대로 발췌·요약·수정 금지)
+│   ├── start-exhibitions.py - 시작일이 된 전시의 "(예정)"을 지우고 재생성(사이트맵 lastmod 포함). `.github/workflows/start-exhibitions.yml`이 매일 0시(한국 시간)에 실행해 main에 자동 커밋·배포
 │   └── build-archive.py    - archive-data.json + archive_photos.json + archive_texts.json → archive/{No}.html 183개 + archive.html 목록 + hall1/hall2 "최근 전시" 섹션을 생성하는 빌드 스크립트 (재실행 가능)
 ├── sitemap.xml       - SEO 사이트맵 (189개 URL: 루트 6개 + 아카이브 상세 183개)
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
@@ -33,7 +34,7 @@
     └── archive/{No}/{n}.jpg - 전시 아카이브 사진 973장 (No당 최대 8장, 긴 변 1000px, 인스타그램 내보내기에서 선별)
 ```
 
-**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc — 전시명은 《》로 통일)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가하고, 소개문·작가 노트가 있으면 `scripts/archive_texts.json`에 `{label, text}`로 추가(원문 그대로, 요약·수정 금지)한다. 단, 줄바꿈은 인스타그램과 같을 필요 없음 — 문장 중간의 줄바꿈은 잇고 내용에 맞춰 문단(`\n\n`)으로 나누되, 제목·목록·크레딧·시는 줄바꿈 유지(2026-12-26 운영자 결정). 이후 `python3 scripts/build-archive.py` 실행 한 번으로 `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리, 소개문/작가노트는 요약 아래 섹션으로) **+ `archive.html` 목록(관·유형·작가 포함, 작가 많으면 "외 N명"으로 축약) + hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션까지 전부 자동 갱신**(제목에 "(예정)"이 붙은 미개최 전시는 최근 전시에서 제외). `sitemap.xml`만 여전히 수동 갱신 — 항목을 추가할 때 직접 반영할 것.
+**아카이브 데이터 갱신 방법**: 새 전시가 추가되면 `scripts/archive-data.json`에 항목을 추가(No/기간/관/전시명/작가·단체/유형/insta/desc — 전시명은 《》로 통일)하고, 사진이 있으면 `images/archive/{No}/`에 웹용으로 줄인 파일을 넣은 뒤 `scripts/archive_photos.json`에 해당 No의 `photos[].src`/`alt`를 추가하고, 소개문·작가 노트가 있으면 `scripts/archive_texts.json`에 `{label, text}`로 추가(원문 그대로, 요약·수정 금지)한다. 단, 줄바꿈은 인스타그램과 같을 필요 없음 — 문장 중간의 줄바꿈은 잇고 내용에 맞춰 문단(`\n\n`)으로 나누되, 제목·목록·크레딧·시는 줄바꿈 유지(2026-12-26 운영자 결정). 이후 `python3 scripts/build-archive.py` 실행 한 번으로 `archive/{No}.html` 재생성(1번 사진이 자동으로 대표 이미지·og:image, 나머지는 하단 갤러리, 소개문/작가노트는 요약 아래 섹션으로) **+ `archive.html` 목록(관·유형·작가 포함, 작가 많으면 "외 N명"으로 축약) + hall1.html/hall2.html의 "이 공간에서 열린 최근 전시" 섹션까지 전부 자동 갱신**(제목에 "(예정)"이 붙은 미개최 전시는 최근 전시에서 제외). 아직 시작하지 않은 전시는 제목 끝에 " (예정)"을 붙여 등록하면 시작일 0시에 자동으로 제거된다(손으로 지울 필요 없음). `sitemap.xml`만 여전히 수동 갱신 — 항목을 추가할 때 직접 반영할 것.
 
 **이미지 처리 방식**: `images/` 폴더의 실제 파일을 `<img src="images/image_XX.ext">`로 참조 (2026-12-19부터 — 이전엔 Base64로 HTML에 직접 임베드했으나 페이지 용량이 과도하게 커지는 문제(index.html 1.9MB 등)로 분리함). 새 이미지 추가 시 `images/`에 파일로 저장 후 상대 경로로 참조할 것 — Base64 재임베드 금지.
 

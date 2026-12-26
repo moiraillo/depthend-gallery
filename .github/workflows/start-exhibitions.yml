@@ -1,0 +1,47 @@
+name: 시작한 전시의 (예정) 표시 제거
+
+on:
+  schedule:
+    # 시간은 UTC. 매일 0시 정각(한국 시간)
+    - cron: "0 15 * * *"
+    # 0시 실행이 GitHub 사정으로 누락될 때를 위한 재시도(이미 처리됐으면 아무 일도 하지 않음)
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+    inputs:
+      test_date:
+        description: "시험할 날짜(YYYY-MM-DD). 넣으면 결과만 보여 주고 저장하지 않음"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: start-exhibitions
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 이미지 크기 도구 준비
+        run: command -v identify || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+
+      - name: 예정 표시 제거와 페이지 재생성
+        env:
+          TEST_DATE: ${{ inputs.test_date }}
+        run: python3 scripts/start-exhibitions.py ${TEST_DATE:+--today "$TEST_DATE"}
+
+      - name: 변경 내용
+        run: git diff --stat
+
+      - name: main에 저장(Vercel이 자동 배포)
+        if: ${{ !inputs.test_date }}
+        run: |
+          git diff --quiet && { echo "바뀐 내용 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "시작한 전시의 (예정) 표시 제거"
+          git push origin HEAD:main
