@@ -11,7 +11,7 @@ any time archive-data.json changes.
 
 Usage: python3 scripts/build-archive.py
 """
-import json, os, re, sys, html, subprocess, functools
+import json, os, re, sys, html, shutil, subprocess, functools
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -36,10 +36,21 @@ with open(os.path.join(REPO, "scripts", "archive_texts.json"), encoding="utf-8")
 @functools.lru_cache(maxsize=None)
 def image_dims(rel_src):
     path = os.path.join(REPO, rel_src.lstrip("/"))
-    out = subprocess.run(
-        ["identify", "-format", "%w %h", path], capture_output=True, text=True, check=True
-    ).stdout
-    w, h = out.split()
+    # ImageMagick if installed, otherwise macOS's built-in sips.
+    if shutil.which("identify"):
+        out = subprocess.run(
+            ["identify", "-format", "%w %h", path], capture_output=True, text=True, check=True
+        ).stdout
+        w, h = out.split()
+    elif shutil.which("sips"):
+        out = subprocess.run(
+            ["sips", "-g", "pixelWidth", "-g", "pixelHeight", path],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        w = re.search(r"pixelWidth: (\d+)", out).group(1)
+        h = re.search(r"pixelHeight: (\d+)", out).group(1)
+    else:
+        sys.exit("이미지 크기를 읽을 도구가 없습니다: ImageMagick(identify) 또는 macOS sips가 필요합니다.")
     return int(w), int(h)
 
 HALL_INFO = {
