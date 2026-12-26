@@ -153,7 +153,7 @@ def build_text_sections(no):
         )
         blocks.append(
             f'    <h2 style="font-size:1.1rem;font-weight:700;color:var(--charcoal);margin:0 0 12px;">{html.escape(item["label"])}</h2>\n'
-            f'    <div style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">\n'
+            f'    <div class="archive-text" style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">\n'
             f"{paras_html}\n"
             f"    </div>"
         )
