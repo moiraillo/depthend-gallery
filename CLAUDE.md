@@ -23,7 +23,7 @@
 ├── scripts/
 │   ├── archive-data.json   - 전시 183건 영구 데이터 소스 (No/기간/관/전시명/작가/유형/인스타코드/소개). 전시명 괄호는 《》로 통일(2026-12-21)
 │   ├── archive_photos.json - 전시별 사진 경로·대체 텍스트 (No를 키로, photos[].src/alt — src는 /images/archive/{No}/{n}.jpg 루트 상대경로)
-│   ├── archive_texts.json  - 전시 소개문·작가 노트 162건(No를 키로, [{label, text}] — 183건 중 21건은 자료 없어 제외, 인스타그램 본문에서 그대로 발췌·요약·수정 금지)
+│   ├── archive_texts.json  - 전시 소개문·작가 노트 166건(No를 키로, [{label, text}] — 185건 중 19건은 자료 없어 제외, 인스타그램 본문에서 그대로 발췌·요약·수정 금지)
 │   └── build-archive.py    - archive-data.json + archive_photos.json + archive_texts.json → archive/{No}.html 183개 + archive.html 목록 + hall1/hall2 "최근 전시" 섹션을 생성하는 빌드 스크립트 (재실행 가능)
 ├── sitemap.xml       - SEO 사이트맵 (189개 URL: 루트 6개 + 아카이브 상세 183개)
 ├── robots.txt        - 크롤러 설정 (Yeti 포함)
@@ -98,7 +98,7 @@
 ### archive/{No}.html - 전시 상세 페이지 (183개)
 - `scripts/build-archive.py`로 생성 (소스: `scripts/archive-data.json` + `scripts/archive_photos.json` + `scripts/archive_texts.json`)
 - 제목: `No.{No} {전시명} | {기간} | 성수 뎁센드 갤러리 {관}`, H1 = 전시명 (전시명은 데이터 그대로, 코드에서 괄호를 더 붙이지 않음)
-- 정보표(기간/장소/작가·단체/유형 — 작가 칸은 몇 명이든 전부 표시, 줄바꿈은 기본 wrap에 맡김) + 대표 사진(1번, `.detail-img` 코너 장식) + 요약(desc) + 전시 소개·작가 노트(`archive_texts.json`에 있는 162건만, H2 제목 + 문단 `<p>`/문단 내 줄바꿈 `<br>`, 원문 그대로 — 없는 21건은 요약만) + 사진 갤러리(2번 이후, 3열 그리드) + 인스타그램 원문 링크 + 해당 관 대관 안내 링크 (인스타그램 블록쿼트 임베드는 사진 반영 후 제거)
+- 정보표(기간/장소/작가·단체/유형 — 작가 칸은 몇 명이든 전부 표시, 줄바꿈은 기본 wrap에 맡김) + 대표 사진(1번, `.detail-img` 코너 장식) + 요약(desc) + 전시 소개·작가 노트(`archive_texts.json`에 있는 166건만, H2 제목 + 문단 `<p>`/문단 내 줄바꿈 `<br>`, 원문 그대로 — 없는 19건은 요약만) + 사진 갤러리(2번 이후, 3열 그리드) + 인스타그램 원문 링크 + 해당 관 대관 안내 링크 (인스타그램 블록쿼트 임베드는 사진 반영 후 제거)
 - 메타 설명·JSON-LD description은 항상 짧은 desc 기반 — 전시 소개·작가 노트 원문은 절대 넣지 않음
 - ExhibitionEvent JSON-LD (날짜는 자료에서 확인 가능한 정밀도까지만 파싱 — 불확실한 날짜를 지어내지 않음)
 - 사진: 973장 반영 완료(No당 최대 8장, No.133은 릴스뿐이라 사진 없음 — 텍스트+인스타 링크만). 대표 사진(1번)이 og:image/twitter:image로도 쓰임, 사진 없는 항목은 공통 og:image로 폴백. 모든 `<img>`에 width/height 지정, 대표 사진 제외 `loading="lazy"`
