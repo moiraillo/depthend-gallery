@@ -290,18 +290,12 @@
   .detail-section.reverse > * { direction: ltr; }
   .detail-img { position: relative; aspect-ratio: 4/3; overflow: hidden; }
   .detail-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .detail-img::after {
-    content: '';
-    position: absolute; bottom: -20px; right: -20px;
-    width: 80px; height: 80px;
-    border: 1px solid var(--accent);
-    pointer-events: none;
-  }
   .detail-content { padding-top: 20px; }
 
   /* ARCHIVE DETAIL PHOTOS */
-  .archive-feature-img { margin-bottom: 32px; }
-  .archive-feature-img.portrait { aspect-ratio: 3/4; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .archive-feature-img { margin-bottom: 32px; aspect-ratio: auto; }
+  .archive-feature-img img { height: auto; }
+  .archive-feature-img.portrait { max-width: 420px; margin-left: auto; margin-right: auto; }
   .archive-text p + p { margin-top: 1em; }
   .archive-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 32px; }
   .archive-photo-grid div { position: relative; aspect-ratio: 4/3; overflow: hidden; }
@@ -467,7 +461,7 @@
     <div style="text-align:center;margin-bottom:48px;">
       <p style="font-size:0.6rem;letter-spacing:0.4em;color:#b8935a;text-transform:uppercase;margin-bottom:16px;font-weight:500;">Exhibition Archive</p>
       <h1 style="font-family:'Noto Sans KR',sans-serif;font-size:1.7rem;font-weight:700;color:#1a1a18;margin-bottom:12px;">뎁센드 갤러리 전시 아카이브</h1>
-      <p style="font-size:0.9375rem;color:#6b6860;font-weight:300;">2022년 9월 1관 개관 이후 지금까지 183건의 전시·행사 기록입니다. 최신순으로 정렬되어 있습니다.</p>
+      <p style="font-size:0.9375rem;color:#6b6860;font-weight:300;">2022년 9월 1관 개관 이후 지금까지 186건의 전시·행사 기록입니다. 최신순으로 정렬되어 있습니다.</p>
     </div>
 
     <div class="archive-filters" style="margin-bottom:40px;">
@@ -480,6 +474,7 @@
       <div>
         <span style="font-size:0.7rem;color:var(--mid);margin-right:12px;">연도</span>
         <button class="archive-filter-btn active" data-year="all">전체</button>
+          <button class="archive-filter-btn" data-year="2027">2027</button>
           <button class="archive-filter-btn" data-year="2026">2026</button>
           <button class="archive-filter-btn" data-year="2025">2025</button>
           <button class="archive-filter-btn" data-year="2024">2024</button>
@@ -490,6 +485,14 @@
 
     <div id="archiveList" class="archive-list">
 <!-- ARCHIVE_ROWS_START -->
+      <a class="archive-row" href="/archive/202" data-hall="2관" data-type="그룹전" data-year="2027">
+        <span class="archive-row-period">2027.01.06–01.12</span>
+        <span class="archive-row-title-wrap">
+          <span class="archive-row-title">《BLANK PAGE》 (예정)</span>
+          <span class="archive-row-artist">아카이브 연(Archive Yeon) · 유한, 김웃, 이현주 외 12명</span>
+        </span>
+        <span class="archive-row-meta">2관 · 그룹전</span>
+      </a>
       <a class="archive-row" href="/archive/201" data-hall="2관" data-type="2인전" data-year="2027">
         <span class="archive-row-period">2027.01.01–01.05</span>
         <span class="archive-row-title-wrap">

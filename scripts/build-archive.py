@@ -110,8 +110,8 @@ def build_photos(no, fallback_alt):
 
     feature = photos[0]
     fw, fh = image_dims(feature["src"])
-    # Posters are usually portrait (taller than wide); keep their native 3:4-ish
-    # shape instead of cropping into the site's landscape 4:3 photo frame.
+    # The feature image is always shown whole at its native ratio (no cropping);
+    # portrait posters only get a narrower frame so they don't become too tall.
     feature_class = "detail-img archive-feature-img portrait" if fw < fh else "detail-img archive-feature-img"
     feature_html = (
         f'    <div class="{feature_class}">'
