@@ -398,6 +398,24 @@
     .archive-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
     .archive-row-meta { text-align: left; }
   }
+
+  /* KAKAO FLOATING BUTTON */
+  .kakao-float {
+    position: fixed; right: 28px; bottom: 28px; z-index: 90;
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #191600; font-size: 0.75rem; font-weight: 700; line-height: 1; text-decoration: none;
+    background: #FEE500; box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kakao-float:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.24); }
+  .kakao-float svg { width: 36px; height: 36px; display: block; margin: -4px 0 -1px; }
+  footer { padding-right: 112px; }
+  @media (max-width: 900px) {
+    .kakao-float { right: 16px; bottom: 16px; width: 60px; height: 60px; }
+    .kakao-float svg { width: 34px; height: 34px; }
+    footer { padding-left: 84px; padding-right: 84px; text-align: center; word-break: keep-all; text-wrap: balance; }
+  }
 </style>
 <meta name="google-site-verification" content="necchhFGITAgLJ-huproCrGTni9n_bbh4VvtzByXeos" />
 <meta name="naver-site-verification" content="3ecf32788614dfb3e80b7b3b1194f212362f8a35" />
@@ -457,6 +475,11 @@
   <div class="footer-logo"></div>
   <span>서울시 성동구 성수동 · ©2026 뎁센드 갤러리</span>
 </footer>
+<!-- KAKAO FLOATING BUTTON -->
+<a class="kakao-float" href="https://open.kakao.com/o/sGlpZnBe" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅으로 대관 문의하기 (새 창)">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#191600" d="M24 9C14.06 9 6 15.3 6 23.07c0 5.03 3.38 9.44 8.46 11.93-.37 1.38-1.35 5-1.55 5.78-.24.97.36.96.75.7.31-.2 4.9-3.33 6.88-4.68 1.12.16 2.28.25 3.46.25 9.94 0 18-6.3 18-14.07S33.94 9 24 9z"/></svg>
+  <span>문의</span>
+</a>
 <script>
 
   const reveals = document.querySelectorAll('.reveal');
