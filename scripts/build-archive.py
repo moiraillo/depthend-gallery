@@ -152,8 +152,8 @@ def build_text_sections(no):
             f"      <p>{html.escape(p).replace(chr(10), '<br>')}</p>" for p in paras
         )
         blocks.append(
-            f'    <h2 style="font-size:1.1rem;font-weight:700;color:var(--charcoal);margin:0 0 12px;">{html.escape(item["label"])}</h2>\n'
-            f'    <div class="archive-text" style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">\n'
+            f'    <h2 style="font-size:1.1rem;font-weight:800;color:var(--charcoal);margin:0 0 12px;">{html.escape(item["label"])}</h2>\n'
+            f'    <div class="archive-text" style="font-size:1rem;line-height:1.7;color:var(--charcoal);font-weight:400;margin-bottom:32px;">\n'
             f"{paras_html}\n"
             f"    </div>"
         )
@@ -174,7 +174,7 @@ def insta_url(code):
 with open(os.path.join(REPO, "archive.html"), encoding="utf-8") as f:
     base = f.read()
 
-style_start = base.index('<link rel="preconnect" href="https://fonts.googleapis.com">')
+style_start = base.index('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
 style_end = base.index("</style>") + len("</style>")
 STYLE_BLOCK = base[style_start:style_end]
 
@@ -308,18 +308,18 @@ def build_detail_page(e):
     feature_html, grid_html, og_image, og_image_alt = build_photos(no, fallback_alt)
     text_sections = build_text_sections(no)
 
-    body = f'''    <p style="font-size:0.6rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:500;">No.{no} · {html.escape(hall_info['label'])}</p>
-    <h1 style="font-size:1.6rem;font-weight:700;color:var(--charcoal);margin-bottom:24px;line-height:1.4;">{title_h1}</h1>
+    body = f'''    <p style="font-size:0.6rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-weight:600;">No.{no} · {html.escape(hall_info['label'])}</p>
+    <h1 style="font-size:1.6rem;font-weight:800;color:var(--charcoal);margin-bottom:24px;line-height:1.4;">{title_h1}</h1>
     <table class="pricing-table" style="margin-bottom:32px;">
       <tr><td>기간</td><td>{html.escape(period)}</td></tr>
       <tr><td>장소</td><td>{html.escape(hall_info['label'])} ({html.escape(hall_info['address'])})</td></tr>
 {artist_row}      <tr><td>유형</td><td>{html.escape(type_)}</td></tr>
     </table>
-{feature_html}    <div style="font-size:0.9375rem;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:32px;">
+{feature_html}    <div style="font-size:1rem;line-height:1.7;color:var(--charcoal);font-weight:400;margin-bottom:32px;">
 {desc_html}
     </div>
 {text_sections}{grid_html}    <p style="font-size:0.78rem;margin-bottom:12px;"><a href="{insta_link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">인스타그램에서 원문 보기 →</a></p>
-    <p style="font-size:0.78rem;color:var(--mid);font-weight:300;">이 전시가 열린 공간 → <a href="{hall_info['href']}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">{html.escape(hall_info['label'])} 대관 안내</a></p>'''
+    <p style="font-size:0.78rem;color:var(--mid);font-weight:400;">이 전시가 열린 공간 → <a href="{hall_info['href']}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">{html.escape(hall_info['label'])} 대관 안내</a></p>'''
 
     return page_template(
         title=title_esc,
