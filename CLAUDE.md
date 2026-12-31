@@ -44,6 +44,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {"source": "/", "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
+     "destination": "https://www.depthend-gallery.com/", "permanent": true},
     {"source": "/:path*", "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
      "destination": "https://www.depthend-gallery.com/:path*", "permanent": true},
     {"source": "/about", "destination": "/#rooms", "permanent": true}
@@ -58,6 +60,8 @@
   ]
 }
 ```
+`/:path*` 규칙만으로는 메인(`/`)이 리다이렉트되지 않아(2026-12-31 확인) `/` 규칙을 따로 둠 — 지우지 말 것.
+
 ⚠️ **routes(레거시)와 cleanUrls를 함께 쓰면 충돌**한다. `redirects`/`rewrites`는 `cleanUrls`와 공존 가능하므로 반드시 이 세 가지만 사용할 것(`routes` 금지).
 
 ## 페이지별 상세

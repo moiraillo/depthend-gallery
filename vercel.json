@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
+      "destination": "https://www.depthend-gallery.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{"type": "host", "value": "depthend-gallery.vercel.app"}],
       "destination": "https://www.depthend-gallery.com/:path*",
