@@ -168,6 +168,7 @@
   - archive/{No}.html은 `scripts/build-archive.py`에 동일하게 반영되어 재생성 시 자동 적용
 
 ## 슬라이더 CSS 핵심 규칙
+맨 위 슬라이드 3개(index `sliderTrack` / hall1 `h1Track` / hall2 `h2Track`)는 2027-01-01부터 `transform` 이동이 아니라 가로 스크롤 + `scroll-snap`으로 넘어감(손가락·트랙패드로 밀기 가능, 화살표·점·자동 넘김 유지). `transform`/`transition`을 다시 넣지 말 것
 ```css
 /* 슬라이드 크기 고정 - 모바일 이미지 확대/오버플로우 방지 */
 .slide, .h1-slide, .h2-slide {

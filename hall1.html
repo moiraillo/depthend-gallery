@@ -482,12 +482,12 @@
 
   /* CAL BTN */
   .cal-btn {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
-    font-size: 0.7rem; letter-spacing: 0.18em; color: var(--accent);
-    text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px;
-    transition: opacity 0.2s; font-weight: 400;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px;
+    padding: 18px 40px; background: var(--charcoal); color: #fff;
+    font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none;
+    transition: background 0.3s;
   }
-  .cal-btn:hover { opacity: 0.7; }
+  .cal-btn:hover { background: var(--accent); }
 
   /* ANIMATIONS */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
@@ -580,6 +580,13 @@
     .ex-count { display: block; text-align: center; margin-top: 12px; font-size: 0.75rem; color: var(--mid); }
     .ex-btn { top: calc((100% - 30px) / 2); }
   }
+  /* 맨 위 슬라이드: 손가락으로 밀어서 넘기기 */
+  #h1Track { position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; transition: none; }
+  #h1Track::-webkit-scrollbar { display: none; }
+  #h1Track > * { scroll-snap-align: start; scroll-snap-stop: always; }
+  @media (max-width: 900px) {
+    .cal-btn { display: flex; width: calc(100% + 40px); margin-left: -20px; padding: 20px; }
+  }
 </style>
 <meta name="google-site-verification" content="necchhFGITAgLJ-huproCrGTni9n_bbh4VvtzByXeos" />
 <meta name="naver-site-verification" content="3ecf32788614dfb3e80b7b3b1194f212362f8a35" />
@@ -604,7 +611,7 @@
 <section id="hall1">
   <div class="detail-section reveal">
     <div class="h1-slider-wrap" style="position:relative;overflow:hidden;aspect-ratio:4/3;">
-    <div class="h1-track" id="h1Track" style="display:flex;height:100%;width:100%;transition:transform 0.7s cubic-bezier(0.77,0,0.175,1);">
+    <div class="h1-track" id="h1Track" style="display:flex;height:100%;width:100%;">
       <div class="h1-slide"><img src="images/image_13.jpg" alt="서울 성수동 뎁센드 갤러리 1관 내부 전경 1"></div>
       <div class="h1-slide"><img src="images/image_14.jpg" alt="서울 성수동 뎁센드 갤러리 1관 내부 전경 2"></div>
       <div class="h1-slide"><img src="images/image_15.jpg" alt="서울 성수동 뎁센드 갤러리 1관 내부 전경 3"></div>
@@ -910,21 +917,32 @@
 </a>
 <script>
 
+  // 맨 위 슬라이드: 손가락·트랙패드로 밀어서 넘기기(스크롤 스냅) + 화살표·점 + 자동 넘김
   let h1Current = 0;
   const h1Total = 7;
   const h1Track = document.getElementById('h1Track');
-  let h1Timer;
+  let h1Timer, h1Goal = null, h1Settle;
+  function h1Restart() {
+    clearInterval(h1Timer);
+    h1Timer = setInterval(() => h1ChangeSlide(1), 4500);
+  }
   function h1GoTo(n) {
-    h1Current = (n + h1Total) % h1Total;
-    h1Track.style.transform = 'translateX(-' + (h1Current * 100) + '%)';
+    const wrap = n < 0 || n >= h1Total;
+    h1Goal = (n + h1Total) % h1Total;
+    h1Track.scrollTo({ left: h1Track.children[h1Goal].offsetLeft, behavior: wrap ? 'instant' : 'smooth' });
+    h1Restart();
+  }
+  function h1ChangeSlide(dir) { h1GoTo((h1Goal === null ? h1Current : h1Goal) + dir); }
+  h1Track.addEventListener('scroll', () => {
+    h1Current = Math.round(h1Track.scrollLeft / h1Track.clientWidth);
     document.querySelectorAll('.h1-dot').forEach((d, i) => {
       d.style.background = i === h1Current ? '#b8935a' : 'rgba(0,0,0,0.3)';
     });
-    clearInterval(h1Timer);
-    h1Timer = setInterval(() => h1GoTo(h1Current + 1), 4500);
-  }
-  function h1ChangeSlide(dir) { h1GoTo(h1Current + dir); }
-  h1Timer = setInterval(() => h1GoTo(h1Current + 1), 4500);
+    h1Restart();
+    clearTimeout(h1Settle);
+    h1Settle = setTimeout(() => { h1Goal = null; }, 150);
+  }, { passive: true });
+  h1Restart();
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
