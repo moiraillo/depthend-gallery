@@ -562,6 +562,24 @@
     .kakao-float svg { width: 34px; height: 34px; }
     footer { padding-left: 84px; padding-right: 84px; text-align: center; word-break: keep-all; text-wrap: balance; }
   }
+  /* 전시 사진 슬라이드: 사진을 자르지 않고 원본 비율로 표시 */
+  .ex-wrap { position: relative; margin-top: 32px; }
+  .ex-track { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline-offset: 4px; }
+  .ex-track::-webkit-scrollbar { display: none; }
+  .ex-slide { flex: 0 0 auto; height: 520px; scroll-snap-align: start; }
+  .ex-slide img { display: block; height: 100%; width: auto; background: #f4f4f4; }
+  .ex-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.85); color: var(--charcoal); font-size: 1rem; cursor: pointer; }
+  .ex-prev { left: 12px; }
+  .ex-next { right: 12px; }
+  .ex-count { display: none; }
+  @media (max-width: 900px) {
+    .ex-wrap { width: calc(100% + 40px); margin-left: -20px; }
+    .ex-track { gap: 0; }
+    .ex-slide { flex-basis: 100%; height: auto; aspect-ratio: 3/4; scroll-snap-stop: always; }
+    .ex-slide img { width: 100%; object-fit: contain; background: none; }
+    .ex-count { display: block; text-align: center; margin-top: 12px; font-size: 0.75rem; color: var(--mid); }
+    .ex-btn { top: calc((100% - 30px) / 2); }
+  }
 </style>
 <meta name="google-site-verification" content="necchhFGITAgLJ-huproCrGTni9n_bbh4VvtzByXeos" />
 <meta name="naver-site-verification" content="3ecf32788614dfb3e80b7b3b1194f212362f8a35" />
@@ -641,6 +659,41 @@
       <p>· 전체 폭 8.2m (Room 1 3.7m · Room 3 1.45m · Room 2 3.05m)</p>
       <p>· 작품 설치 가능 벽면 총 25m</p>
       <p>· 권장 규모: 1~5인 전시 (작품 크기와 간격에 따라 달라지므로 도면 참고)</p>
+    </div>
+  </div>
+
+  <div style="margin-top:80px" class="reveal">
+    <p class="section-tag">Exhibition Views</p>
+    <h3 style="font-size:1.6rem;font-weight:800;margin-bottom:8px">전시 사진</h3>
+    <div class="section-line"></div>
+    <div class="ex-wrap">
+      <div class="ex-track" id="exTrack" tabindex="0" role="region" aria-label="1관 전시 사진 슬라이드">
+        <div class="ex-slide"><img src="images/hall1-exhibitions/17.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 모서리 벽면에 걸린 대형 회화와 드로잉" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/01.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 벽면에 나란히 걸린 색면 회화 4점" width="1120" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/02.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 바닥에 놓인 파란색 대형 조형 작품" width="1120" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/03.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 입구 벽면의 추상 회화와 안쪽 공간의 드로잉" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/04.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 두 벽면에 걸린 색면 회화와 바닥 설치 작품" width="1121" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/05.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 천장에 매단 흑백 사진 설치 작품" width="1122" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/06.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 나무와 그림자를 이용한 설치 작품" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/07.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 파란색과 노란색 직물 설치 작품" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/08.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 모서리 벽면에 걸린 흑백 사진 작품" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/09.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 흰색 좌대 위에 놓인 공예 작품" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/10.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 벽면 회화와 바닥까지 이어지는 설치 작품" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/11.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 모서리 벽면에 걸린 회화 2점" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/12.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 벽면에 걸린 원형 패턴 회화 3점" width="1400" height="1004" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/13.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 두 벽면에 걸린 인물 회화 2점" width="860" height="634" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/14.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 출입구 양옆에 걸린 회화 작품" width="860" height="643" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/15.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 철제 프레임을 세운 설치 작품" width="860" height="1151" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/16.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 출입구 양옆에 걸린 추상 회화와 드로잉" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/18.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 창가 벽면에 걸린 회화와 드로잉" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/19.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 안내 데스크와 벽면에 걸린 회화 작품" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/20.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 바닥에 놓인 원뿔형 조형 작품" width="788" height="1400" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/21.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 두 벽면에 두 줄로 걸린 풍경 사진 작품" width="860" height="645" loading="lazy" decoding="async"></div>
+        <div class="ex-slide"><img src="images/hall1-exhibitions/22.jpg" alt="뎁센드 갤러리 1관 전시 사진 - 두 벽면에 걸린 액자 사진 작품 3점" width="1400" height="1050" loading="lazy" decoding="async"></div>
+      </div>
+      <button type="button" class="ex-btn ex-prev" id="exPrev" aria-label="이전 사진">←</button>
+      <button type="button" class="ex-btn ex-next" id="exNext" aria-label="다음 사진">→</button>
+      <span class="ex-count" id="exCount" aria-hidden="true">1 / 22</span>
     </div>
   </div>
 
@@ -886,6 +939,51 @@
       else { hallVideo.pause(); }
     });
   }, { threshold: 0.25 }).observe(hallVideo);
+
+  // 전시 사진 슬라이드: 화면에 보일 때만 4.5초마다 자동으로 넘김, 손으로 넘기면 다시 4.5초를 셈
+  const exTrack = document.getElementById('exTrack');
+  const exSlides = [...exTrack.children];
+  const exCount = document.getElementById('exCount');
+  let exTimer, exSettle, exGoal = null, exVisible = false;
+  function exIndex() {
+    let best = 0;
+    exSlides.forEach((s, i) => {
+      if (Math.abs(s.offsetLeft - exTrack.scrollLeft) < Math.abs(exSlides[best].offsetLeft - exTrack.scrollLeft)) best = i;
+    });
+    return best;
+  }
+  function exMove(dir) {
+    const max = exTrack.scrollWidth - exTrack.clientWidth;
+    const at = exGoal === null ? exTrack.scrollLeft : exGoal;
+    const stops = [...new Set(exSlides.map(s => Math.min(s.offsetLeft, max)))];
+    let next = dir > 0 ? stops.find(x => x > at + 4) : stops.reverse().find(x => x < at - 4);
+    const wrap = next === undefined;
+    if (wrap) next = dir > 0 ? 0 : max;
+    exGoal = next;
+    exTrack.scrollTo({ left: next, behavior: wrap ? 'instant' : 'smooth' });
+  }
+  function exRestart() {
+    clearInterval(exTimer);
+    if (exVisible) exTimer = setInterval(() => exMove(1), 4500);
+  }
+  function exUpdate() {
+    const i = exIndex();
+    exCount.textContent = (i + 1) + ' / ' + exSlides.length;
+    exSlides.slice(i, i + 5).forEach(s => { s.firstElementChild.loading = 'eager'; });
+  }
+  exTrack.addEventListener('scroll', () => {
+    exUpdate();
+    exRestart();
+    clearTimeout(exSettle);
+    exSettle = setTimeout(() => { exGoal = null; }, 150);
+  }, { passive: true });
+  document.getElementById('exPrev').addEventListener('click', () => { exMove(-1); exRestart(); });
+  document.getElementById('exNext').addEventListener('click', () => { exMove(1); exRestart(); });
+  new IntersectionObserver((entries) => {
+    exVisible = entries[entries.length - 1].isIntersecting;
+    if (exVisible) exUpdate();
+    exRestart();
+  }, { threshold: 0.25 }).observe(exTrack);
 </script>
 <script async src="//www.instagram.com/embed.js"></script>
 <!-- ANALYTICS -->
