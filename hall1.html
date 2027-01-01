@@ -537,6 +537,14 @@
   @media(max-width:900px){ .archive-grid{ grid-template-columns:repeat(2,1fr); gap:16px; } }
   @media(max-width:600px){ .archive-grid{ grid-template-columns:1fr; } }
 
+  /* 1관 내부 영상 (세로 9:16) */
+  .hall-video { margin-top: 80px; }
+  .hall-video video { display: block; margin: 0 auto; width: 100%; max-width: 420px; height: auto; aspect-ratio: 9 / 16; background: #eee; }
+  @media (max-width: 900px) {
+    .hall-video { width: calc(100% + 40px); margin-left: -20px; }
+    .hall-video video { max-width: none; }
+  }
+
   /* KAKAO FLOATING BUTTON */
   .kakao-float {
     position: fixed; right: 28px; bottom: 28px; z-index: 90;
@@ -598,6 +606,10 @@
       <p style="font-size:1rem;line-height:1.7;color:var(--charcoal);font-weight:400">뎁센드 갤러리 1관은 성수역 1번 출구에서 도보 7분 거리, 성수동 골목의 구옥을 개조한 <strong style="color:var(--charcoal);font-weight:600">11평</strong> 규모의 전시공간입니다. Room 1, Room 2, Room 3 세 개의 공간으로 나뉘어 있어 한 공간 안에서도 서로 다른 분위기의 섹션을 구성할 수 있습니다.</p>
       <p style="font-size:1rem;line-height:1.7;color:var(--charcoal);margin-top:16px;font-weight:400">작품 설치가 가능한 벽면은 총 <strong style="color:var(--charcoal);font-weight:600">25m</strong>이며, 와이어 레일과 각도 조절이 가능한 플리커프리 포인트 조명을 갖추고 있습니다. 개인전, 신진작가 전시, 2~5인 소규모 그룹전, 사진전, 일러스트전, 팝업과 마켓까지 다양한 형식으로 활용되고 있습니다.</p>
     </div>
+  </div>
+
+  <div class="hall-video">
+    <video id="hallVideo" src="/videos/hall1-tour.mp4" poster="/images/hall1-tour-poster.jpg" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="뎁센드 갤러리 1관 내부 영상"></video>
   </div>
 
   <div style="margin-top:80px" class="reveal">
@@ -862,6 +874,15 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   reveals.forEach(r => observer.observe(r));
+
+  // 1관 내부 영상: 화면에 들어오면 무음 자동 재생, 벗어나면 일시정지
+  const hallVideo = document.getElementById('hallVideo');
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { hallVideo.play().catch(() => {}); }
+      else { hallVideo.pause(); }
+    });
+  }, { threshold: 0.25 }).observe(hallVideo);
 </script>
 <script async src="//www.instagram.com/embed.js"></script>
 <!-- ANALYTICS -->

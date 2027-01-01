@@ -76,7 +76,8 @@
 
 ### hall1.html - 뎁센드 1관
 - 슬라이더 (`h1Track`), 7장 (7번째 슬라이드는 도면 이미지 `images/depthend1_floorplan.png`)
-- 섹션 순서: INTRO → CHECK POINT → 도면 → 대관 비용 → 이용 시간 → 대관 절차(6단계) → 발급 서류 → 시설 → 이용 안내 → FAQ(1관 관련 13문항) → 이 공간에서 열린 최근 전시
+- 섹션 순서: INTRO → 내부 영상 → CHECK POINT → 도면 → 대관 비용 → 이용 시간 → 대관 절차(6단계) → 발급 서류 → 시설 → 이용 안내 → FAQ(1관 관련 13문항) → 이 공간에서 열린 최근 전시
+- **내부 영상**(`#hallVideo`, 2027-01-01): `videos/hall1-tour.mp4`(세로 720×1280, 43초, 소리 제거, 7.6MB) + `images/hall1-tour-poster.jpg`. 화면에 들어오면 무음 자동 재생·벗어나면 일시정지, `preload="none"`이라 보기 전엔 내려받지 않음. 모바일은 좌우 여백 없이 꽉 차게, PC는 최대 폭 420px 가운데 정렬
 - Room 1·2·3 세 공간 구성 (바닥 재질 설명/"연결 공간"/"무인 운영" 표현 사용 금지)
 - JS: **h1 슬라이더만 포함** (`sliderTrack` 참조 없음 — index용 JS와 절대 공유 금지)
 - `<style>`에 `.reveal { opacity: 1; transform: none; }` 오버라이드 포함 (스크롤 트리거 없이 즉시 표시)
