@@ -87,6 +87,7 @@
 
 ### hall2.html - 뎁센드 2관
 - 슬라이더 (`h2Track`), 13장 (5번째 슬라이드는 도면 이미지 `images/depthend2_floorplan.png`)
+- **내부 영상**(`#hallVideo`, 2027-01-01): `videos/hall2-tour.mp4`(가로 1280×720, 56초, 소리 제거) + `images/hall2-tour-poster.jpg`. CHECK POINT 위, 동작은 1관과 동일. PC는 최대 폭 900px 가운데 정렬
 - hall1.html과 동일한 섹션 순서(이 공간에서 열린 최근 전시 포함), FAQ는 2관 관련 14문항
 - JS: **h2 슬라이더만 포함** (`sliderTrack` 참조 없음)
 - 동일하게 `.reveal` 오버라이드 포함

@@ -569,6 +569,13 @@
   @media (max-width: 900px) {
     .cal-btn { display: flex; width: calc(100% + 40px); margin-left: -20px; padding: 20px; }
   }
+  /* 2관 내부 영상 */
+  .hall-video { margin-top: 80px; }
+  .hall-video video { display: block; margin: 0 auto; width: 100%; max-width: 900px; height: auto; aspect-ratio: 16 / 9; background: #eee; }
+  @media (max-width: 900px) {
+    .hall-video { width: calc(100% + 40px); margin-left: -20px; }
+    .hall-video video { max-width: none; }
+  }
 </style>
 <meta name="google-site-verification" content="necchhFGITAgLJ-huproCrGTni9n_bbh4VvtzByXeos" />
 <meta name="naver-site-verification" content="3ecf32788614dfb3e80b7b3b1194f212362f8a35" />
@@ -619,6 +626,10 @@
       <p style="font-size:1rem;line-height:1.7;color:var(--charcoal);font-weight:400">뎁센드 갤러리 2관은 성수역 1번 출구에서 도보 7분 거리에 있는 <strong style="color:var(--charcoal);font-weight:600">32평, 층고 3.3m</strong>의 화이트큐브 전시공간입니다. 가로 3.3m·높이 2.4m 이동식 가벽 2개가 ㄱ자로 기본 배치되어 관람 동선을 나눌 수 있고, 가벽을 옮겨 전체가 트인 공간으로도 연출할 수 있습니다.</p>
       <p style="font-size:1rem;line-height:1.7;color:var(--charcoal);margin-top:16px;font-weight:400">작품 설치가 가능한 벽면은 가벽을 포함해 총 <strong style="color:var(--charcoal);font-weight:600">40m</strong>입니다. 벽면 전체 라인 조명과 각도 조절이 가능한 플리커프리 핀조명 22개가 기본 설치되어 있습니다. 졸업전시, 대학 동아리전, 그룹전, 10명 이상 단체전, 신진작가 전시, 석사·박사 청구전, 사진전, 아이돌 전시, 브랜드 팝업에 주로 쓰이고 있습니다.</p>
     </div>
+  </div>
+
+  <div class="hall-video">
+    <video id="hallVideo" src="/videos/hall2-tour.mp4" poster="/images/hall2-tour-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="뎁센드 갤러리 2관 내부 영상"></video>
   </div>
 
   <div style="margin-top:80px" class="reveal">
@@ -906,6 +917,15 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   reveals.forEach(r => observer.observe(r));
+
+  // 2관 내부 영상: 화면에 들어오면 무음 자동 재생, 벗어나면 일시정지
+  const hallVideo = document.getElementById('hallVideo');
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { hallVideo.play().catch(() => {}); }
+      else { hallVideo.pause(); }
+    });
+  }, { threshold: 0.25 }).observe(hallVideo);
 </script>
 <script async src="//www.instagram.com/embed.js"></script>
 <!-- ANALYTICS -->
