@@ -3,7 +3,6 @@
 ## 기본 정보
 - **라이브 URL**: https://www.depthend-gallery.com (커스텀 도메인, 2026-12-19 구매·연결 완료. apex `depthend-gallery.com`은 www로 리다이렉트. 기존 `depthend-gallery.vercel.app`도 계속 작동하나 정식 주소는 커스텀 도메인)
 - **GitHub**: moiraillo/depthend-gallery
-- **운영자**: 김민수 / moiraillo@gmail.com
 - **위치**: 서울 성수동
 - **1관**: 11평 / **2관**: 32평 (합계 43평)
 - **전화**: 0507-1325-3176
