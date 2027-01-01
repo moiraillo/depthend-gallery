@@ -78,7 +78,7 @@
 - 슬라이더 (`h1Track`), 7장 (7번째 슬라이드는 도면 이미지 `images/depthend1_floorplan.png`)
 - 섹션 순서: INTRO → 내부 영상 → CHECK POINT → 도면 → 전시 사진 → 대관료 → 이용 시간 → 대관 절차(6단계) → 발급 서류 → 시설 → 이용 안내 → FAQ(1관 관련 13문항) → 이 공간에서 열린 최근 전시
 - **내부 영상**(`#hallVideo`, 2027-01-01): `videos/hall1-tour.mp4`(세로 720×1280, 43초, 소리 제거, 7.6MB) + `images/hall1-tour-poster.jpg`. 화면에 들어오면 무음 자동 재생·벗어나면 일시정지, `preload="none"`이라 보기 전엔 내려받지 않음. 모바일은 좌우 여백 없이 꽉 차게, PC는 최대 폭 420px 가운데 정렬
-- **전시 사진**(`#exTrack`, 2027-01-01): `images/hall1-exhibitions/01~22.jpg`(긴 변 1400px, 위치정보 등 촬영 정보 제거). 사진을 자르지 않고 원본 비율로 표시 — PC는 높이 520px로 나란히, 모바일은 한 장씩 좌우 여백 없이. 화면에 보일 때만 4.5초마다 자동 넘김. 사진을 추가할 때는 `.ex-slide` 한 줄만 추가하면 됨(장수는 자동 계산)
+- **전시 사진**(`#exTrack`, 2027-01-01): `images/hall1-exhibitions/01~26.jpg`(긴 변 1400px, 위치정보 등 촬영 정보 제거). 사진을 자르지 않고 원본 비율로 표시 — PC는 높이 520px로 나란히, 모바일은 한 장씩 좌우 여백 없이. 화면에 보일 때만 4.5초마다 자동 넘김. 사진을 추가할 때는 `.ex-slide` 한 줄만 추가하면 됨(장수는 자동 계산)
 - Room 1·2·3 세 공간 구성 (바닥 재질 설명/"연결 공간"/"무인 운영" 표현 사용 금지)
 - JS: **h1 슬라이더만 포함** (`sliderTrack` 참조 없음 — index용 JS와 절대 공유 금지)
 - `<style>`에 `.reveal { opacity: 1; transform: none; }` 오버라이드 포함 (스크롤 트리거 없이 즉시 표시)
@@ -88,6 +88,7 @@
 ### hall2.html - 뎁센드 2관
 - 슬라이더 (`h2Track`), 13장 (5번째 슬라이드는 도면 이미지 `images/depthend2_floorplan.png`)
 - **내부 영상**(`#hallVideo`, 2027-01-01): `videos/hall2-tour.mp4`(가로 1280×720, 56초, 소리 제거) + `images/hall2-tour-poster.jpg`. CHECK POINT 위, 동작은 1관과 동일. PC는 최대 폭 900px 가운데 정렬
+- **전시 사진**(`#exTrack`, 2027-01-01): `images/hall2-exhibitions/01~28.jpg`. 대관료 위, 모양·동작은 1관과 동일
 - hall1.html과 동일한 섹션 순서(이 공간에서 열린 최근 전시 포함), FAQ는 2관 관련 14문항
 - JS: **h2 슬라이더만 포함** (`sliderTrack` 참조 없음)
 - 동일하게 `.reveal` 오버라이드 포함
